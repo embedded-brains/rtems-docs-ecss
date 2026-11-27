@@ -33,6 +33,42 @@ links:
   path: /qual-eng.html
   role: citation-group-member
   uid: /pkg/component
+- label: InspectionMethodDocumentReview
+  name: Document review
+  path: /inspection-methods.html
+  role: citation-group-member
+  uid: /pkg/citation-group/method-document-review
+- label: InspectionMethodInterview
+  name: Interview
+  path: /inspection-methods.html
+  role: citation-group-member
+  uid: /pkg/citation-group/method-interview
+- label: InspectionMethodObservation
+  name: Observation
+  path: /inspection-methods.html
+  role: citation-group-member
+  uid: /pkg/citation-group/method-observation
+- label: InspectionMethodComparison
+  name: Comparison
+  path: /inspection-methods.html
+  role: citation-group-member
+  uid: /pkg/citation-group/method-comparison
+- label: InspectionMethodProblemReportAnalysis
+  name: Problem report analysis
+  path: /inspection-methods.html
+  role: citation-group-member
+  uid: /pkg/citation-group/method-problem-report-analysis
+- label: InspectionMethodFindingDisposition
+  name: Finding disposition
+  path: /inspection-methods.html
+  role: citation-group-member
+  uid: /pkg/citation-group/method-finding-disposition
+- citation-group-key: sdh-inspection-methods
+  label: InspectionMethods
+  name: Inspection methods
+  path: /inspection-methods.html
+  role: citation-group-member
+  uid: /pkg/component
 - hash: null
   name: index-member
   path: null

@@ -55,6 +55,7 @@ document-components:
   - source/action-requirements.md
   - source/github-workflows.md
   - source/maintainer-tasks.md
+  - source/inspection-methods.md
   - source/tools.md
   - source/spec-types.md
 - action: copy

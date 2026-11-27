@@ -1,0 +1,13 @@
+SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
+author: NIST/SEMATECH
+copyrights:
+- Copyright (C) 2026 embedded brains GmbH & Co. KG
+enabled-by: true
+links: []
+organization: National Institute of Standards and Technology
+reference-type: manual
+title: NIST/SEMATECH e-Handbook of Statistical Methods
+type: reference
+work-hash: null
+work-url: https://www.itl.nist.gov/div898/handbook/
+year: '2012'
