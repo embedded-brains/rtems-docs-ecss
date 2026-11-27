@@ -1,0 +1,13 @@
+SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
+author: NASA
+copyrights:
+- Copyright (C) 2026 embedded brains GmbH & Co. KG
+enabled-by: true
+links: []
+organization: NASA
+reference-type: manual
+title: NASA-STD-8739.9, Software Formal Inspections Standard
+type: reference
+work-hash: null
+work-url: https://standards.nasa.gov/standard/NASA/NASA-STD-87399
+year: '2013'

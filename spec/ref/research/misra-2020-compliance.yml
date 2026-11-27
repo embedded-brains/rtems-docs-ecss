@@ -1,0 +1,14 @@
+SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
+author: MISRA
+copyrights:
+- Copyright (C) 2026 embedded brains GmbH & Co. KG
+enabled-by: true
+links: []
+month: February
+organization: HORIBA MIRA Limited
+reference-type: manual
+title: 'MISRA Compliance:2020, Achieving compliance with MISRA Coding Guidelines'
+type: reference
+work-hash: null
+work-url: https://misra.org.uk/app/uploads/2021/06/MISRA-Compliance-2020.pdf
+year: '2020'

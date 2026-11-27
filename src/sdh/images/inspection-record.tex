@@ -1,0 +1,39 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+%
+% Copyright (C) 2026 embedded brains GmbH & Co. KG
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{ebblue}{HTML}{1F4E79}
+\definecolor{boxfill}{HTML}{EAF1F8}
+\definecolor{codefill}{HTML}{FFF4E0}
+\definecolor{codeline}{HTML}{9C6500}
+\definecolor{flow}{HTML}{404040}
+\begin{document}
+\begin{tikzpicture}[
+    font=\small,
+    rec/.style={draw=ebblue, fill=boxfill, rounded corners=2pt,
+      minimum width=52mm, minimum height=14mm, align=center},
+    ext/.style={draw=codeline, fill=codefill, rounded corners=2pt,
+      minimum width=44mm, minimum height=12mm, align=center},
+    edge/.style={-{Stealth[length=2.5mm]}, thick, draw=flow},
+    lbl/.style={font=\scriptsize, align=center, fill=white, inner sep=1.5pt}]
+
+  \node[rec, minimum height=22mm] (insp) at (0,0)
+    {\textbf{inspection}\\date, verdict, rationale\\subject: object,\\criteria, sample};
+  \node[rec] (group) at (-7.2,1.6) {\textbf{inspection group}\\topic of the inspections};
+  \node[rec] (method) at (-7.2,-1.6) {\textbf{method}\\section of this chapter};
+  \node[ext] (person) at (7.2,1.6) {\textbf{inspector}\\person item};
+  \node[ext] (issue) at (7.2,-1.6) {\textbf{issue}\\finding, major or minor};
+  \node[ext] (object) at (0,-3.6) {\textbf{inspected object}\\revision in version control};
+
+  \draw[edge] (insp) -- node[lbl] {member of} (group);
+  \draw[edge] (insp) -- node[lbl] {applies} (method);
+  \draw[edge] (group) -- node[lbl] {applies} (method);
+  \draw[edge] (insp) -- node[lbl] {performed by} (person);
+  \draw[edge] (insp) -- node[lbl] {tracks} (issue);
+  \draw[edge] (insp) -- node[lbl] {names in its subject} (object);
+\end{tikzpicture}
+\end{document}
