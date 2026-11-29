@@ -40,6 +40,10 @@ attributes:
     role: input
     uid: doc-ddf-sdd-doxyfile
   - hash: null
+    name: build
+    role: input
+    uid: build-qual-only
+  - hash: null
     output-name: deployment
     params: {}
     role: make
