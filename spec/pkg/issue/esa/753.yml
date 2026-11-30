@@ -1,0 +1,20 @@
+SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
+copyrights:
+- Copyright (C) 2021 European Space Agency and contributors
+created: '2021-10-12T13:50:39.157Z'
+enabled-by: true
+identifier: '753'
+labels:
+- Minor/Low
+- QR2
+- RID
+links:
+- role: issue-member
+  uid: database
+milestone: null
+pkg-type: issue
+status: closed
+subject: QR2-JFS-05 Hardware execution test report coverage contains a test in failed
+  status
+type: pkg
+updated: '2021-12-06T13:17:40.557Z'

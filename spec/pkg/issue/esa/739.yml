@@ -1,0 +1,17 @@
+SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
+copyrights:
+- Copyright (C) 2021 European Space Agency and contributors
+created: '2021-09-24T14:57:30.906Z'
+enabled-by: true
+identifier: '739'
+labels:
+- QR2
+links:
+- role: issue-member
+  uid: database
+milestone: null
+pkg-type: issue
+status: closed
+subject: QR2 SRS Specification Issues
+type: pkg
+updated: '2021-11-29T09:46:02.960Z'
