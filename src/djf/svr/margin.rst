@@ -53,8 +53,6 @@ be re-run on the users hardware while the memory consumption will
 not change as long as the instruction set architecture is not completely
 different.
 
-.. _`Issue #659`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/659
-
 .. What applications need to calculate is:
    * memory consumption
       ** static code size
@@ -112,7 +110,8 @@ are within the specified margins (``P``) or not (``F``).
 ${.:/performance-summary}
 
 * **Reviewer:** Frank Kühndel (embedded brains)
-* **Review Date:** 2021-12-08, review 2021-10-21 opened `Issue #770`_
+* **Review Date:** 2021-12-08, review 2021-10-21 opened
+  ${/pkg/issue/esa/770:/name}
 * **Input Item:** Table *Performance Requirement Status* above for a
   GR712RC :term:`SMP` build with tests on the simulator only
   (:term:`QDP` build from commit ``dac80a461c3dfa6e5ca1eae625744da13c5f50d``).
@@ -121,8 +120,6 @@ ${.:/performance-summary}
 
     + All test are passed ("P").
     + All test have an associated specification.
-
-.. _`Issue #770`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/770
 
 Schedulability Simulation and Analysis
 ======================================
