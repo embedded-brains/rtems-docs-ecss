@@ -1435,30 +1435,24 @@ ${/ecss/e/40/0860141:/standard-and-clause}.
 The project takes a number of measures to ensure the code does not contain
 flaws leading to catastrophic or unexpected behavior:
 
-    * The static analyzer *Coverity* is used by the public :term:`RTEMS`
-      project as well as by this :term:`ESA` qualification project.
-      It detects typical flaws such as control flow paths which access
-      uninitialized variables, dereferencing of ``NULL`` pointers,
-      division by zero, automatic type casts with possible unwanted
-      effects and other possible run-time errors such as the use of unsafe
-      string copy functions or the use of wrong conversion specifiers
-      in format strings of the ``printf()`` family of functions..
+    * The *Clang Static Analyzer* is used by this project.  It detects typical
+      flaws such as control flow paths which access uninitialized variables,
+      dereferencing of ``NULL`` pointers, division by zero, automatic type
+      casts with possible unwanted effects and other possible run-time errors
+      such as the use of unsafe string copy functions or the use of wrong
+      conversion specifiers in format strings of the ``printf()`` family of
+      functions.
 
-      The |SPAMR| reports and analyses the issues uncovered by *Coverity*.
+      The :term:`SPAMR` reports and analyses the issues uncovered by the
+      *Clang Static Analyzer*.
 
-    * The static analyzer *CLANG* is used by this :term:`ESA` qualification
-      project. It detects the same type of flaws as *Coverity*.
-      Since these tools use different methods to detect issues,
-      using several distinct tools decreases the likelihood for
-      a problem to pass undetected.
+    * The static analyzer *Cppcheck* is used by this project.  It detects the
+      same type of flaws as the *Clang Static Analyzer*.  Since these tools use
+      different methods to detect issues, using several distinct tools
+      decreases the likelihood for a problem to pass undetected.
 
-      The :term:`SPAMR` reports and analyses the issues uncovered by *CLANG*.
-
-    * The static analyzer *CppCheck* is used by this :term:`ESA` qualification
-      project. The same argument applies as for *Coverity* and *CLANG*
-      above.
-
-      The :term:`SPAMR` reports and analyses the issues uncovered by *CppCheck*.
+      The :term:`SPAMR` reports and analyses the issues uncovered by
+      *Cppcheck*.
 
     * :term:`RTEMS` most powerful defense against even difficult to spot
       run-time errors such as resource sharing conflicts, concurrency issues,
