@@ -1,0 +1,20 @@
+SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
+copyrights:
+- Copyright (C) 2021, 2024 European Space Agency and contributors
+created: '2021-09-15T14:32:41.268Z'
+enabled-by: true
+identifier: '734'
+labels:
+- Minor/Low
+- On hold
+- QT
+- SPR
+links:
+- role: issue-member
+  uid: database
+milestone: null
+pkg-type: issue
+status: closed
+subject: 'QR2 ICD Generation Issues (Was Finding: SVR: )'
+type: pkg
+updated: '2024-01-03T15:53:25.382Z'
