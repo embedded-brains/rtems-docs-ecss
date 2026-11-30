@@ -116,15 +116,16 @@ by ${/ecss/e/40/0860131:/standard-and-clause}:
 
 * **Reviewer:** Frank Kühndel (embedded brains)
 * **Review Date:** 2021-11-26, 2021-11-10,
-  previous reviews 2021-01-12/13, 2021-10-28 opened `Issue #645`_.
+  previous reviews 2021-01-12/13, 2021-10-28 opened
+  ${/pkg/issue/esa/645:/name}.
 * **Input Items:**
 
     * ${/ecss/e/40/0860131:/standard-and-clause}
     * ${/ecss/q/80/0720238:/standard-and-clause}
     * Software Requirements Specification (SRS), release 1
-      (for review 2021-11-26 the one found in `Issue #739`_)
+      (for review 2021-11-26 the one found in ${/pkg/issue/esa/739:/name})
     * Interface Control Document (ICD), release 1
-      (for review 2021-11-26 the one found in `Issue #739`_)
+      (for review 2021-11-26 the one found in ${/pkg/issue/esa/739:/name})
 
 1. Software requirements and interface are externally and internally
    consistent
@@ -151,9 +152,6 @@ by ${/ecss/e/40/0860131:/standard-and-clause}:
          for example ``spec:/rtems/ratemon/req/period``.
          These glossary items are neither linked nor included in the
          :term:`SRS`.
-
-.. _`Issue #645`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/645
-.. _`Issue #739`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/739
 
 2. This verification activity is not applicable because the
    ${/glossary/qdp:/term} does not provide a ${/glossary/rb:/term}, see also
@@ -252,7 +250,7 @@ mandated by ${/ecss/e/40/0860132:/standard-and-clause}:
 **Reviewer:** Frank Kühndel (embedded brains)
 
 **Review Date:** 2021-10-29; a previous review 2021-02-02/05 opened
-`Issue #640`_ and `Issue #645`_.
+${/pkg/issue/esa/640:/name} and ${/pkg/issue/esa/645:/name}.
 
 **Input Items:**
 
@@ -310,21 +308,17 @@ mandated by ${/ecss/e/40/0860132:/standard-and-clause}:
         can be found in the :term:`ICD` section
         *spec:/rtems/message/req/buffer*.
 
-.. _`Issue #640`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/640
-
 .. _SoftwareArchitecturalVerificationPoint2:
 
 2.  The software components are internal consistent.
 
     **Review Date:** 2021-09-22 (a preceding review 2021-02-02/05 opened
-    issue `Issue #663`_).
+    issue ${/pkg/issue/esa/663:/name}).
 
     The findings of review 2021-02-02/05 have been resolved.
     There are still todos in the :term:`SDD` such as missing
-    diagrams but these are considered minor and are tracked in `Issue #738`_.
-
-.. _`Issue #663`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/663
-.. _`Issue #738`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/738
+    diagrams but these are considered minor and are tracked in
+    ${/pkg/issue/esa/738:/name}.
 
 3.  The section :ref:`RequirementsToSoftwareDesignComponents` presents the
     traceability from requirements to design components.  The section
@@ -333,7 +327,8 @@ mandated by ${/ecss/e/40/0860132:/standard-and-clause}:
     review:
 
     * **Reviewer:** Frank Kühndel (embedded brains)
-    * **Review Date:** 2021-01-19 (Opened `Issue #660`_), 2021-05-27 (Update),
+    * **Review Date:** 2021-01-19 (Opened ${/pkg/issue/esa/660:/name}),
+      2021-05-27 (Update),
       2021-09-22 (Update), 2021-10-29 (Update), 2021-11-26 (Update),
       2021-12-08 (Update)
     * **Input Item:**
@@ -375,7 +370,8 @@ mandated by ${/ecss/e/40/0860132:/standard-and-clause}:
             - ``/req/root``
 
           These are top level requirements and apply to the whole product.
-          Therefore, they are not traced. See also `Comment 22674`_ in `Issue #660`_
+          Therefore, they are not traced. See also `Comment 22674`_ in
+          ${/pkg/issue/esa/660:/name}
           made during AR/FR preparation meeting 2021-12-03.
 
         + *Table 4: Code to Design Traceability*
@@ -388,7 +384,6 @@ mandated by ${/ecss/e/40/0860132:/standard-and-clause}:
           The source file ``priority.h`` is going to be traced to
           ``RTEMSImplKernel`` *RTEMS Kernel Interface*.
 
-.. _`Issue #660`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/660
 .. _`Comment 22674`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/660#note_22674
 
 .. _IcdIncompleteFinding:
@@ -397,7 +392,8 @@ mandated by ${/ecss/e/40/0860132:/standard-and-clause}:
     at least check consistency against the |SP| somewhere.
 
     **Review Date:** 2021-11-19, 2021-10-29
-    (a preceding review 2021-02-02/05 opened issue `Issue #662`_).
+    (a preceding review 2021-02-02/05 opened issue
+    ${/pkg/issue/esa/662:/name}).
 
     **Verification:**
     Search for components or functions mentioned in the :term:`ICD`
@@ -471,9 +467,9 @@ mandated by ${/ecss/e/40/0860132:/standard-and-clause}:
       - Dual Ported Memory Manager
 
     **Conclusion:** Request for waiver RfW-QDP-03 has been submitted
-    (waivers are listed in the |SCF| ${/pkg/deployment/doc-package-manual:/cite}, see also `Issue #662`_).
-
-.. _`Issue #662`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/662
+    (waivers are listed in the |SCF|
+    ${/pkg/deployment/doc-package-manual:/cite}, see also
+    ${/pkg/issue/esa/662:/name}).
 
 .. Point 4 by EDISOFT
 
@@ -512,7 +508,7 @@ mandated by ${/ecss/e/40/0860132:/standard-and-clause}:
 **Reviewer:** Frank Kühndel (embedded brains)
 
 **Review Date:** 2021-09-22 (a preceding review 2021-02-02/05 let to findings
-in `Issue #663`_)
+in ${/pkg/issue/esa/663:/name})
 
 **Input Items:**
 
@@ -631,7 +627,7 @@ mandated by ${/ecss/e/40/0860133:/standard-and-clause}:
 
 **Review Date:** 2021-02-04/05,
 2021-09-22/29 (Update; one finding was resolved because
-`Issue #663`_ was closed),
+${/pkg/issue/esa/663:/name} was closed),
 2021-10-29 (Update; three finding were resolved because
 they where documented in the SDD or disappeared from RTEMS),
 2021-11-19 (add waiver)
@@ -680,9 +676,9 @@ they where documented in the SDD or disappeared from RTEMS),
         |SP| but not mentioned in the |SDD|.
 
     **Conclusion:** Request for waiver RfW-QDP-01 has been submitted
-    (waivers are listed in the |SCF| ${/pkg/deployment/doc-package-manual:/cite}, see also `Issue #664`_).
-
-.. _`Issue #664`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/664
+    (waivers are listed in the |SCF|
+    ${/pkg/deployment/doc-package-manual:/cite}, see also
+    ${/pkg/issue/esa/664:/name}).
 
 2.  The term :term:`software unit` is interpreted as functions
     and macros as no other "units" exist between them and the components.
@@ -745,8 +741,10 @@ they where documented in the SDD or disappeared from RTEMS),
     **Compliant:** OK
 
     **Comment:** Review 2021-10-29 found that :term:`SDD`, :term:`ICD` and
-    :term:`SRS` are complete with minor issues (e.g `Issue #645`_,
-    `Issue #664`_) which are already tracked else where. The :term:`SDD`
+    :term:`SRS` are complete with minor issues (e.g
+    ${/pkg/issue/esa/645:/name},
+    ${/pkg/issue/esa/664:/name}) which are already tracked else where. The
+    :term:`SDD`
     describes the functions and macros which appear in the :term:`ICD`
     and :term:`SRS`.
 
@@ -853,12 +851,11 @@ ${/ecss/e/40/0860134:/standard-and-clause}:
       which *are not* listed in the |SP|.
 
   **Conclusion:** Request for waiver RfW-QDP-03 has been submitted
-  waivers are listed in the |SCF| ${/pkg/deployment/doc-package-manual:/cite}, see also `Issue #665`_).
+  waivers are listed in the |SCF| ${/pkg/deployment/doc-package-manual:/cite},
+  see also ${/pkg/issue/esa/665:/name}).
 
 .. The code is externally consistent with the requirements and design of the software item;
    -> Check SRS and SDD for one component that is already finished.
-
-.. _`Issue #665`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/665
 
   The following tables have been produced from these sources:
 
@@ -1193,7 +1190,8 @@ linker will even link such code.
    **Review Date:** 2021-11-24 (update), 2021-10-29 (update)
 
    Note previous reviews 2020-12-12 -- 22 and 2021-05-28 led to findings
-   `Issue #668`_ (closed) and `Issue #704`_ (closed). Note also that certain
+   ${/pkg/issue/esa/668:/name} (closed) and ${/pkg/issue/esa/704:/name}
+   (closed). Note also that certain
    error conditions listed in the |RCA| ${/ref/rtems/c-user:/cite} do not exist in
    pre-qualified :term:`RTEMS`, especially those related to
    :term:`remote` ${/glossary/node:plural}.
@@ -1327,10 +1325,6 @@ linker will even link such code.
         ``RTEMS_ILLEGAL_ON_REMOTE_OBJECT`` cannot occur as
         pre-qualified :term:`RTEMS` does not support :term:`remote` objects.
       * Review on 2021-10-29 found no T O D Os in the :term:`SRS` anymore.
-
-.. _`Issue #668`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/668
-
-.. _`Issue #704`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/704
 
 6. Not applicable because
 
@@ -1547,7 +1541,7 @@ by ${/ecss/e/40/0860142:/standard-and-clause}:
    **Reviewer:** Frank Kühndel (embedded brains)
 
    **Review Date:** 2021-09-29 (a preceding review 2021-02-24 opened
-   `Issue #669`_)
+   ${/pkg/issue/esa/669:/name})
 
    **Input Items:**
 
@@ -1647,8 +1641,6 @@ by ${/ecss/e/40/0860142:/standard-and-clause}:
 
         Not applicable because pre-qualified :term:`RTEMS` is no application
         and has no requirements baseline, see :ref:`NoRB`.
-
-.. _`Issue #669`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/669
 
 6. Are test results conform to expected results?
 
@@ -1935,7 +1927,9 @@ ${/ecss/e/40/0860147:/standard-and-clause}:
 * **Review Date:** 2021-11-26, 2021-11-18, 2021-10-29
 
   Earlier reviews 2021-09-21/22 and 2021-10-21 opened findings
-  `Issue #671`_, `Issue #645`_, `Issue #734`_, `Issue #736`_ and `Issue #737`_.
+  ${/pkg/issue/esa/671:/name}, ${/pkg/issue/esa/645:/name},
+  ${/pkg/issue/esa/734:/name}, ${/pkg/issue/esa/736:/name} and
+  ${/pkg/issue/esa/737:/name}.
 
 * **Input Item:**
 
@@ -1952,7 +1946,7 @@ ${/ecss/e/40/0860147:/standard-and-clause}:
       :term:`SUITP`, :term:`SRelD`, :term:`ICD` and :term:`SVS`.
 
     * For review 2021-11-26 the :term:`SRS` and :term:`ICD`
-      found in `Issue #739`_ have been used.
+      found in ${/pkg/issue/esa/739:/name} have been used.
 
    **Compliant:** Yes
 
@@ -2084,12 +2078,6 @@ Documents found elsewhere:
 
     The review 2021-11-26 confirms that the |ICD| and |SRS| are completed.
 
-.. _`Issue #670`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/670
-.. _`Issue #735`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/735
-.. _`Issue #734`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/735
-.. _`Issue #736`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/736
-.. _`Issue #737`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/737
-
 2. Is documentation preparation timely?
 
    There have been delays in the past. At :term:`AR`/:term:`FR`
@@ -2118,8 +2106,6 @@ Documents found elsewhere:
 
      * Are the non-draft documents signed as described in :term:`SCMP`
        section *6.6 Digital signature*?
-
-.. _`Issue #671`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/671
 
 .. _OtherSpecificVerificationRAMS_AR:
 
@@ -2173,9 +2159,11 @@ in sub-folder ``doc/djf/svr/formal/``. They consist of Promela model
 
 **Reviewer:** Frank Kühndel (embedded brains)
 
-**Review Date:** 2021-11-24/26, review 2021-11-19 opened `Issue #776`_,
-2021-11-10, review 2021-09-29 opened `Issue #733`_ (closed in favor
-of `Issue #753`_).
+**Review Date:** 2021-11-24/26, review 2021-11-19 opened
+${/pkg/issue/esa/776:/name},
+2021-11-10, review 2021-09-29 opened ${/pkg/issue/esa/733:/name} (closed in
+favor
+of ${/pkg/issue/esa/753:/name}).
 
   * |QDP| for gr712rc-smp build from commit:
     ``d2cecd5c47be3c1f6b3072496dffbbb8be2a6ba6``
@@ -2189,11 +2177,6 @@ of `Issue #753`_).
   * There are no failed test.
 
   * All test have specifications and test requirements.
-
-.. _`Issue #733`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/733
-.. _`Issue #753`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/753
-.. _`Issue #773`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/773
-.. _`Issue #776`: https://gitrepos.estec.esa.int/external/rtems-smp-qualification/-/issues/776
 
 .. _VerificationOfSoftwareValidationRB:
 
@@ -2261,7 +2244,6 @@ verification tests and header files are partially generated. Examples are
 .. _`Mailinglist063765`: https://lists.rtems.org/pipermail/devel/2020-December/063765.html
 
 **Compliant:** Yes
-
 
 .. See long task description and to do in <4.7>.a
    rtems-smp-qualification/deliverables/QT-109/source/qdp-djf-svr.rst
