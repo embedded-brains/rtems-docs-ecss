@@ -9,6 +9,30 @@ links:
   path: /coding.html
   role: citation-group-member
   uid: /pkg/component
+- citation-group-key: sdh-specification-items
+  label: SpecificationItems
+  name: Specification items
+  path: /spec-items.html
+  role: citation-group-member
+  uid: /pkg/component
+- citation-group-key: sdh-action-requirement-model
+  label: ActionRequirementModel
+  name: The action requirement model
+  path: /action-requirement-model.html
+  role: citation-group-member
+  uid: /pkg/component
+- citation-group-key: sdh-action-requirements
+  label: ActionRequirements
+  name: Action requirements
+  path: /action-requirements.html
+  role: citation-group-member
+  uid: /pkg/component
+- citation-group-key: sdh-simple-validation-tests
+  label: QualEngWriteSimpleValidationTests
+  name: Write simple validation tests
+  path: /qual-eng.html
+  role: citation-group-member
+  uid: /pkg/component
 - hash: null
   name: index-member
   path: null

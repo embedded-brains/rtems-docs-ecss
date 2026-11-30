@@ -15,10 +15,10 @@ Task and criteria
 =================
 
 The task is to validate all functional requirements through tests.  The tests
-are specified and implemented in specification items such as
-`Action Requirement Item Type <${.:/component/deployment-directory:relpath %(*:/directory)}/doc/rtems/eng/req/items.html#spectypeactionrequirementitemtype>`_
-and
-`Test Case Item Type <${.:/component/deployment-directory:relpath %(*:/directory)}/doc/rtems/eng/req/items.html#spectypetestcaseitemtype>`_.
+are specified and implemented in specification items such as action
+requirements and test cases, see the
+${/pkg/component:/cite-group:sdh-action-requirements} and the
+${/pkg/component:/cite-group:sdh-simple-validation-tests}.
 
 It is worth noting that the strategy was to identify tests at TS level.
 Due to the modularity of the software, these tests can also cover some
@@ -47,8 +47,8 @@ tests.  The tests can still run on a simulator using the same test executables.
 Test pass - fail criteria
 =========================
 
-In general, the validation tests use the
-`RTEMS Test Framework <${.:/component/deployment-directory:relpath %(*:/directory)}/doc/rtems/eng/test-framework.html#the-rtems-test-framework>`_.
+In general, the validation tests use the RTEMS Test Framework, see the
+${/pkg/component:/cite-group:sdh-simple-validation-tests}.
 
 A test suite is a collection of test cases.  A test case consists of individual
 test actions and checks.  A test check determines if the outcome of a test

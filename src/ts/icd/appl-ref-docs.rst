@@ -10,7 +10,7 @@ Applicable documents
 
 The following are ${/glossary/applicable-document:plural}:
 
-* ${/ref/rtems/eng:/cite-long}
+* ${/pkg/deployment/doc-sdh:/cite-long}
 
 * ${/ref/tn/rtems-space-profile-r6:/cite-long}
 

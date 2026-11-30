@@ -18,7 +18,7 @@ The following are ${/glossary/applicable-document:plural}:
 
 * ${/ref/rtems/c-user:/cite-long}
 
-* ${/ref/rtems/eng:/cite-long}
+* ${/pkg/deployment/doc-sdh:/cite-long}
 
 * ${/ref/rtems/cpu:/cite-long}
 
