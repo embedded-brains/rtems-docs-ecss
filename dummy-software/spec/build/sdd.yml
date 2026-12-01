@@ -1,0 +1,35 @@
+SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
+build-type: script
+copyrights:
+- Copyright (C) 2026 embedded brains GmbH & Co. KG
+do-build: |
+  # The software design document of a package includes this Doxyfile.  The
+  # package adds the inputs of the dummy software with INPUT +=.
+  settings = [
+      ("TOC_INCLUDE_HEADINGS", "0"),
+      ("EXTRACT_ALL", "YES"),
+      ("EXTRACT_STATIC", "YES"),
+      ("CASE_SENSE_NAMES", "YES"),
+      ("SORT_GROUP_NAMES", "YES"),
+      ("RECURSIVE", "YES"),
+      ("MACRO_EXPANSION", "YES"),
+      ("FILE_PATTERNS", "*.c *.h"),
+      ("SOURCE_BROWSER", "YES"),
+      ("HTML_OUTPUT", "."),
+      ("GENERATE_TREEVIEW", "NO"),
+      ("PREDEFINED", " ".join([
+          "__GNUC__", "__aligned(x)=", "__asm__(x)=", "__attribute__(x)=",
+          "__rtems__", "\"T_TEST_CASE(x)=void T_case_body_##x(void)\"",
+          "__STDC_VERSION__=201112L"
+      ])),
+  ]
+  text = "".join(f"{key} = {value}\n" for key, value in settings)
+  doxyfile = bld.bldnode.make_node("doxygen/Doxyfile")
+  doxyfile.parent.mkdir()
+  doxyfile.write(text)
+do-configure: null
+enabled-by: true
+links: []
+prepare-build: null
+prepare-configure: null
+type: build

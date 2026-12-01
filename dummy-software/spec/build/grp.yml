@@ -66,6 +66,8 @@ links:
   uid: tests/mem-smp-1
 - role: build-dependency
   uid: tests/validation-0
+- role: build-dependency
+  uid: sdd
 type: build
 use-after: []
 use-before: []
