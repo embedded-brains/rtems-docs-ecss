@@ -1,0 +1,15 @@
+SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
+copyrights:
+- Copyright (C) 2026 embedded brains GmbH & Co. KG
+enabled-by: true
+glossary-type: term
+links:
+- role: glossary-member
+  uid: group
+term: inspector
+text: |
+  A person who judges an ${inspection:/term} and records its verdict, its
+  rationale and its date.  A ${software-engineer:/term} or a
+  ${software-product-assurance-engineer:/term} can be an inspector.  The
+  ${inspection-group:/term} of the inspection determines the role.
+type: glossary

@@ -1,0 +1,14 @@
+SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
+copyrights:
+- Copyright (C) 2026 embedded brains GmbH & Co. KG
+enabled-by: true
+glossary-type: term
+links:
+- role: glossary-member
+  uid: group
+term: finding disposition
+text: |
+  The decision whether a finding of an analysis tool shows a defect.  An
+  ${inspection:/term} records the decision with its rationale and binds it to
+  the identity of the finding.
+type: glossary

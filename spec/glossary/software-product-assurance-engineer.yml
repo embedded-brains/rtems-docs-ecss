@@ -1,0 +1,17 @@
+SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
+copyrights:
+- Copyright (C) 2026 embedded brains GmbH & Co. KG
+enabled-by: true
+glossary-type: term
+links:
+- role: glossary-member
+  uid: group
+term: software product assurance engineer
+text: |
+  The person whom the ${spap:/term} names as responsible for the software
+  product assurance of a project.  This person has the organisational
+  authority and independence which ${/ecss/q/80/0720008:/standard-and-clause}
+  requires.  The person owns the ${spamr:/term}, the inspection methods, the
+  ${inspection-group:/plural} of the product assurance function and the release
+  gate of the inspection check.
+type: glossary
