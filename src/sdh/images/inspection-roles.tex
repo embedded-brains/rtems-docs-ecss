@@ -1,0 +1,61 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+%
+% Copyright (C) 2026 embedded brains GmbH & Co. KG
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\definecolor{ebblue}{HTML}{1F4E79}
+\definecolor{boxfill}{HTML}{EAF1F8}
+\definecolor{codefill}{HTML}{FFF4E0}
+\definecolor{codeline}{HTML}{9C6500}
+\definecolor{groupfill}{HTML}{F5F5F5}
+\definecolor{flow}{HTML}{404040}
+\begin{document}
+\begin{tikzpicture}[
+    font=\small,
+    role/.style={draw=ebblue, fill=boxfill, rounded corners=2pt,
+      minimum width=44mm, minimum height=14mm, align=center},
+    doc/.style={draw=codeline, fill=codefill, minimum width=44mm,
+      minimum height=14mm, align=center},
+    tool/.style={draw=flow, fill=groupfill, rounded corners=2pt,
+      minimum width=44mm, minimum height=12mm, align=center},
+    edge/.style={-{Stealth[length=2.5mm]}, thick, draw=flow},
+    lbl/.style={font=\scriptsize, align=center, fill=white, inner sep=1.5pt}]
+
+  % Roles in the top row.
+  \node[role] (eng) at (-6,0)
+    {\textbf{software engineer}\\develops and verifies};
+  \node[role] (pa) at (6,0)
+    {\textbf{software product}\\\textbf{assurance engineer}};
+
+  % The analysis tools between the software engineer and the SVR.
+  \node[tool, minimum width=30mm] (ana) at (-4.6,-3) {analysis tools\\findings};
+
+  % Records in the bottom row.
+  \node[doc] (svr) at (-6,-6)
+    {\textbf{SVR}\\finding dispositions};
+  \node[doc] (spamr) at (0,-6)
+    {\textbf{SPAMR}\\sample inspections,\\PA report};
+  \node[doc] (spap) at (6,-6)
+    {\textbf{SPAP}\\persons, groups,\\independence};
+
+  % The inspection check below the records it serves.
+  \node[tool] (check) at (-3,-8.6) {inspection check\\digests and states};
+
+  \draw[edge] (eng) -- node[lbl] {runs} (ana);
+  \draw[edge] (ana) -- node[lbl] {reports} (svr);
+  \draw[edge] ([xshift=-14mm]eng.south) --
+    node[lbl] {judges as\\inspector} ([xshift=-14mm]svr.north);
+  \draw[edge] (check) -- node[lbl] {evidence} (svr);
+  \draw[edge] (check) -- node[lbl] {evidence} (spamr);
+  \draw[edge] (pa) -- node[lbl, pos=0.3] {samples} (svr.north east);
+  \draw[edge] (pa) -- node[lbl, pos=0.55] {judges as inspector,\\writes} (spamr);
+  \draw[edge] (pa) -- node[lbl] {writes} (spap);
+  \draw[edge] (spap) -- node[lbl] {governs} (spamr);
+
+  \node[font=\scriptsize, align=center, text=flow] at (0,-10)
+    {tools collect and check evidence; only a person records a verdict};
+\end{tikzpicture}
+\end{document}
