@@ -201,6 +201,20 @@ attributes and links of the item:
 - the links to the inspectors with the role `inspector` of the
   @`/spec/pkg-inspector-role:/spec-name`.
 
+The check fails a record which lacks one of these parts:
+
+- the date,
+
+- the verdict,
+
+- a link to an inspector,
+
+- a method, which the item or one of its groups links.
+
+The check does not test the rationale, since only a person can tell whether a
+text explains a verdict. Write it anyway, because a verdict without its reason
+cannot be reviewed.
+
 Keep the baseline and the judgement apart in your mind. The baseline records
 digests and nothing else, so a record with digests but without a judgement
 still fails the check.
@@ -432,7 +446,7 @@ widths: 16,34,10,40
 | valid           | The digest matches the current content.                                                                       | no                  | none                                                                                              |
 | not baselined   | The scope has no digest yet.                                                                                  | at the release gate | Record the digests from the report of the build which the inspector examined.                     |
 | not checked     | The build has no directory of the inspected step, so the check could not read the file.                       | at the release gate | Build the inspected step, or run the release gate in a build which has it.                        |
-| unjudged        | The record lacks a part of the judgement or a method.                                                         | yes                 | The inspector records the missing parts.                                                          |
+| unjudged        | The record lacks a date, a verdict, an inspector or a method.                                                 | yes                 | The inspector records the missing parts.                                                          |
 | untracked       | The verdict is non-compliant and no issue tracks the defect.                                                  | yes                 | Open an issue and link it.                                                                        |
 | unrelated       | The group covers an analysis, but the inspection has no finding scope of it.                                  | yes                 | Add the finding scopes, or move the inspection to another group.                                  |
 | undispositioned | A finding of a covered analysis has no inspection.                                                            | yes                 | Dispose of the finding.                                                                           |
@@ -571,6 +585,12 @@ As a result, the SPAMR shows the sample with your verdict. If a software
 engineer later edits a sampled disposition, your sample becomes stale. If a new
 round replaces a sampled disposition, your sample becomes superseded.
 
+The sample binds only the dispositions which you sampled, but its verdict
+speaks for the whole group. A disposition which a software engineer adds or
+renews after your sample therefore leaves the sample valid. Before a delivery,
+look for members of the group with a date after the date of your sample. If you
+find any, draw a new sample.
+
 (InspectionsInspectAgain)=
 
 ### Inspect again after a change
@@ -638,6 +658,9 @@ shows no defect. The software engineer writes this item:
 ---
 linenos:
 ---
+SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
+copyrights:
+- Copyright (C) 2026 embedded brains GmbH & Co. KG
 date: null
 enabled-by: true
 links:
