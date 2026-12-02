@@ -273,7 +273,7 @@ resolution-markers = [
     "python_full_version < '3.11.5'",
 ]
 dependencies = [
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/58/01/1253e6698a07380cd31a736d248a3f2a50a7c88779a1813da27503cadc2a/contourpy-1.3.3.tar.gz", hash = "sha256:083e12155b210502d0bca491432bb04d56dc3432f95a979b429f2848c3dbe880", size = 13466174, upload-time = "2025-07-26T12:03:12.549Z" }
 wheels = [
@@ -358,7 +358,7 @@ resolution-markers = [
     "python_full_version >= '3.12'",
 ]
 dependencies = [
-    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/83/5a/a55177dd22553a277388e8a1b3220e92de91bacb28356cdc73caa240121d/contourpy-1.4.0.tar.gz", hash = "sha256:20156f5a1ac4f8ce02656e39a61e82164a3d359796dc8026f75b062783d500e1", size = 13323726, upload-time = "2026-09-11T19:05:05.808Z" }
 wheels = [
@@ -1548,7 +1548,7 @@ requires-dist = [
     { name = "metrixpp", specifier = ">=1.8.1" },
     { name = "myst-parser", specifier = ">=4.0.1" },
     { name = "pykwalify", specifier = ">=1.8.0" },
-    { name = "specmake", specifier = ">=1.10.19" },
+    { name = "specmake", specifier = ">=1.10.20" },
     { name = "sphinx-better-subsection", specifier = ">=0.2" },
     { name = "sphinx-book-theme", specifier = ">=1.1.4" },
     { name = "sphinx-copybutton", specifier = ">=0.5.2" },
@@ -2134,11 +2134,11 @@ wheels = [
 
 [[package]]
 name = "snowballstemmer"
-version = "3.1.1"
+version = "3.2.1"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/43/f8/0a71edf031f03c40db17503cb8ca78a69a171254e568e7db241b0ab57ea1/snowballstemmer-3.1.1.tar.gz", hash = "sha256:e07bbc54a0d798fe6010a12398422e62a8bfbba95c394fd0956ef58cb4d3e260", size = 123314, upload-time = "2026-06-03T00:56:40.194Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d3/f5/04e7d0d3e5a8c4cb340e79379b84660ef9e68d080d786e56bbfe8a4a9eac/snowballstemmer-3.2.1.tar.gz", hash = "sha256:9fb598dd17dafe7b3679605b40aa54452dc5fad2fb67c860fffef05f67867fe7", size = 138165, upload-time = "2026-12-02T04:32:16.283Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4c/07/2ebca9b11fb9be7340a818d8d6f63feaebb146be2c4afbd6061701d6df6e/snowballstemmer-3.1.1-py3-none-any.whl", hash = "sha256:7e207fa178741da09cdee59d3ecec3827ad5f92b1fc5c9ff3755b639f71f5752", size = 104164, upload-time = "2026-06-03T00:56:38.614Z" },
+    { url = "https://files.pythonhosted.org/packages/c6/1b/9a7e232c5b4b9bfb260c9967c6439417cc7ce34e1b2fd5220ae54d4f63c1/snowballstemmer-3.2.1-py3-none-any.whl", hash = "sha256:694eb9753e14fb8ad77297fe440605711166191bdffe332027a36c58b5085d78", size = 115895, upload-time = "2026-12-02T04:32:14.627Z" },
 ]
 
 [[package]]
@@ -2188,7 +2188,7 @@ wheels = [
 
 [[package]]
 name = "specmake"
-version = "1.10.19"
+version = "1.10.20"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "gcovr" },
@@ -2209,9 +2209,9 @@ dependencies = [
     { name = "sphinxcontrib-serializinghtml" },
     { name = "yapf" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/68/4d/c7ca35c9f41672d8736ea19bf17a4c9f6f520c2ea7645d5516f9a9254a8b/specmake-1.10.19.tar.gz", hash = "sha256:5049a90ca94ffac9aadbe2e65343bb08ad130195d77565630692638978f2b36a", size = 296941, upload-time = "2026-12-02T03:50:37.783Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0f/37/bc6b5114d2d5ced4d4b959f420e308b0cf9ffed98506c7fb77d810752c75/specmake-1.10.20.tar.gz", hash = "sha256:26ef8c9707b6fe066d72dd3978a199c7971975afaf1c814ba9701789876c2499", size = 298417, upload-time = "2026-12-02T06:31:13.33Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ea/f0/9164d5fc5bc73c62991ab89205f2026e62370426cbbbf1ae1c18a8c3f9dc/specmake-1.10.19-py3-none-any.whl", hash = "sha256:d16a35e06a0f0acda2a6e7a4249a9525292f9b5db04baa3a362b004ae1f902d6", size = 371940, upload-time = "2026-12-02T03:50:36.607Z" },
+    { url = "https://files.pythonhosted.org/packages/e2/4b/524ee1ce070a62a695bdd45c5117b0533d54ecf9764ffd7c9146a3a3df96/specmake-1.10.20-py3-none-any.whl", hash = "sha256:f094055529dd7992949422d54c7ec2a7f50be591a4302256b9bace88dd92cd52", size = 374757, upload-time = "2026-12-02T06:31:12.127Z" },
 ]
 
 [[package]]
