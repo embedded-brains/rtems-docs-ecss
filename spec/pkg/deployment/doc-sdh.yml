@@ -69,6 +69,12 @@ links:
   path: /inspection-methods.html
   role: citation-group-member
   uid: /pkg/component
+- citation-group-key: sdh-inspections
+  label: Inspections
+  name: Inspections
+  path: /inspections.html
+  role: citation-group-member
+  uid: /pkg/component
 - hash: null
   name: index-member
   path: null

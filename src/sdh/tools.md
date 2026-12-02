@@ -157,6 +157,53 @@ tree, complementary to `specverify`.
 
 @`.:/subprocess:args=specwareview --help,cwd=%(.:/component/deployment-directory),hide-cwd=1,font-size=-2`
 
+(ToolSpecupdateinspections)=
+
+### specupdateinspections
+
+`specupdateinspections` updates an inspection item from the report of the
+inspection check of a package build. The report is the file `inspection.json`
+in the directory of the inspection check step. The tool never records a
+judgement, because only an inspector may do that.
+
+The tool works in two modes:
+
+- Without options, it records the digests of the report in each scope which has
+  no digest yet. This is the baseline of the inspection. It also records the
+  moved ranges of each content-anchored scope whose content moved.
+
+- With `--renew`, it writes a new round which supersedes the item. The new
+  round carries the scopes of the old round with the current digests, but no
+  judgement. A scope whose content is gone keeps its recorded digest. If the
+  item inspects a superseded round which has exactly one current round, the
+  link of the new round moves to this current round.
+
+Both modes refuse a report whose inspected links differ from the item, since
+the digests of such a report belong to other content. Build the package again
+in this case.
+
+```{raw} latex
+\begin{footnotesize}
+```
+
+```{code-block} none
+---
+linenos:
+---
+$ uv run specupdateinspections $${INSPECTION_UID} $${REPORT}
+$ uv run specupdateinspections --renew --output $${NEW_ITEM_FILE} \
+    $${INSPECTION_UID} $${REPORT}
+```
+
+```{raw} latex
+\end{footnotesize}
+```
+
+See {ref}`the inspection workflows <InspectionsWorkflows>` for the tasks which
+use the tool.
+
+@`.:/subprocess:args=specupdateinspections --help,cwd=%(.:/component/deployment-directory),hide-cwd=1,font-size=-2`
+
 (ToolSpecwareexport)=
 
 ### specwareexport
