@@ -166,13 +166,16 @@ of the @`/spec/pkg-inspection-group:/spec-name`, with the role
 `inspection-member` of the @`/spec/pkg-inspection-member-role:/spec-name`. This
 section adds the part which ties the item to the content it judged.
 
-An inspection links each inspected artefact with the role `inspected` of the
-@`/spec/pkg-inspected-role:/spec-name`. An artefact is either an item of the
-specification or a build step whose directory holds files, such as the source
-tree or the logs of an analysis. Usually you judge only a part of an artefact,
-for example some lines of a file or one finding of an analysis. Each link
-therefore carries a list of scopes, and each scope selects one such part, as
-the @`/spec/pkg-inspection-scope:/spec-name` specifies. When the inspector
+An inspection links each inspected artefact with the role `inspection-subject`
+of the @`/spec/inspection-subject-role:/spec-name`. An artefact is an item of
+the specification, a build step whose directory holds files, such as the logs
+of an analysis, or a reference to a work, such as the source tree. A build step
+provides the files of a reference through a link with the role
+`reference-directory` of the @`/spec/reference-directory-role:/spec-name`.
+Usually you judge only a part of an artefact, for example some lines of a file
+or one finding of an analysis. Each link therefore carries a list of scopes,
+and each scope selects one such part, as the
+@`/spec/inspection-scope:/spec-name` specifies. When the inspector
 judges the content, each scope records its digest.
 
 A record goes through four steps before it counts:
@@ -282,22 +285,23 @@ the software product assurance engineer, which links each sampled finding
 disposition with an item scope. If a software engineer later edits one of the
 sampled dispositions, the sample becomes stale. If a new round replaces a
 sampled disposition, the sample becomes superseded instead, because it judged a
-round which no longer counts. The @`/spec/pkg-inspection-scope-item:/spec-name`
+round which no longer counts. The @`/spec/inspection-scope-item:/spec-name`
 specifies this scope.
 
 (InspectionsScopeFile)=
 
 ### Whole file
 
-A file scope without line ranges inspects a complete file of a build step. The
-path of the file is relative to the directory of the step. Since the digest
+A file scope without line ranges inspects a complete file of a build step or of
+a reference. The path of the file is relative to the directory of the step or
+of the reference. Since the digest
 covers every byte, every change makes the record stale, even an extra space or
 a new comment. If the file disappears, the record is lost or absent, as the
 section {ref}`InspectionsStates` explains.
 
 This strictness suits a short file which the inspector judges as a whole, such
 as a configuration file or a generated report. For source code it is usually
-too strict. The @`/spec/pkg-inspection-scope-file:/spec-name` specifies the
+too strict. The @`/spec/inspection-scope-file:/spec-name` specifies the
 file scopes of this and the next two sections.
 
 (InspectionsScopeLines)=
@@ -314,7 +318,7 @@ record becomes stale as well.
 
 Where the position itself matters, for example for a table at a fixed place of
 a file, choose this anchor. For most source code, the content anchor fits
-better. The @`/spec/pkg-inspection-anchor:/spec-name` specifies both anchors.
+better. The @`/spec/inspection-anchor:/spec-name` specifies both anchors.
 
 (InspectionsScopeContent)=
 
@@ -666,7 +670,7 @@ enabled-by: true
 links:
 - role: inspection-member
   uid: ../cppcheck
-- role: inspected
+- role: inspection-subject
   scopes:
   - file: src/travel/towel.c
     hash: null
@@ -683,7 +687,7 @@ links:
     - [40, 43]
     scope: file
   uid: /pkg/analysis/cppcheck
-- role: inspected
+- role: inspection-subject
   scopes:
   - scope: item
     hash: null
