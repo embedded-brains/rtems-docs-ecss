@@ -1,0 +1,47 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+%
+% Copyright (C) 2026 embedded brains GmbH & Co. KG
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,backgrounds,positioning,calc,fit}
+\definecolor{ebblue}{HTML}{1F4E79}
+\definecolor{boxfill}{HTML}{EAF1F8}
+\definecolor{codefill}{HTML}{FFF4E0}
+\definecolor{codeline}{HTML}{9C6500}
+\definecolor{groupfill}{HTML}{F5F5F5}
+\definecolor{flow}{HTML}{404040}
+\begin{document}
+\begin{tikzpicture}[
+    font=\small,
+    req/.style={draw=ebblue, fill=boxfill, rounded corners=2pt,
+      minimum width=50mm, minimum height=12mm, align=center},
+    test/.style={draw=codeline, fill=codefill, rounded corners=2pt,
+      minimum width=50mm, minimum height=12mm, align=center},
+    run/.style={-{Stealth[length=2.5mm]}, thick, draw=codeline},
+    lbl/.style={font=\scriptsize, align=left, inner sep=1.5pt},
+    title/.style={font=\footnotesize\bfseries, text=gray!70!black},
+    sum/.style={font=\footnotesize, align=center, text width=66mm}]
+  \foreach \x in {0, 8.2} {
+    \fill[groupfill] (\x-3.6,-2.9) rectangle (\x+3.6,5.0);
+    \draw[gray] (\x-3.6,-2.9) rectangle (\x+3.6,5.0);
+  }
+  \node[title] at (0,4.6) {test case of its own};
+  \node[title] at (8.2,4.6) {post-condition state};
+
+  \node[req] (ua) at (0,3.4) {map of the directive\\\scriptsize $m$ variants, one where-list};
+  \node[test] (tca) at (0,1.5) {test case of the\\delegation requirement};
+  \node[test] (tra) at (0,-0.6) {test runner of the lower layer\\\scriptsize $n$ variants};
+  \draw[run] (tca) -- node[lbl, right=1mm] {once} (tra);
+  \node[sum] at (0,-2.1) {one delegation\\$m + n$ variants run};
+
+  \node[req] (ub) at (8.2,3.4)
+    {map of the directive\\\scriptsize $m$ variants select $m$ where-lists};
+  \node[test] (tcb) at (8.2,1.5) {test code of the state\\\scriptsize ``as specified by X''};
+  \node[test] (trb) at (8.2,-0.6) {test runner of the lower layer\\\scriptsize $n$ variants};
+  \draw[run] (ub) -- node[lbl, right=1mm] {each variant} (tcb);
+  \draw[run] (tcb) -- node[lbl, right=1mm] {each time} (trb);
+  \node[sum] at (8.2,-2.1) {$m$ delegations\\$m \times n$ variants run, each a check of its own};
+\end{tikzpicture}
+\end{document}

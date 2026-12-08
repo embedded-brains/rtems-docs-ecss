@@ -32,8 +32,8 @@
     \draw[gray] (-2.6,\y-1.1) rectangle (12.6,\y+1.1);
     \node[lanelabel] at (-2.8,\y) {\name};
   }
-  \node[req] (obtain) at (0.4,3) {\texttt{/rtems/sem/req/obtain}\\\scriptsize 18 map entries};
-  \node[req] (try) at (0.4,0) {\texttt{/score/sem/req/seize-try}\\\scriptsize 2 map entries};
+  \node[req] (obtain) at (0.4,3) {\texttt{/rtems/sem/req/obtain}};
+  \node[req] (try) at (0.4,0) {\texttt{/score/sem/req/seize-try}};
   \node[test] (tc) at (9.4,3) {test case \texttt{tc-sem-obtain.c}};
   \node[test] (tr) at (9.4,0) {test runner \texttt{tr-sem-seize-try.c}};
   \draw[impl] (obtain) -- node[lbl, fill=white] {function-implementation} (try);

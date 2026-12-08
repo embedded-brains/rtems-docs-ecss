@@ -1,0 +1,14 @@
+SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
+copyrights:
+- Copyright (C) 2026 embedded brains GmbH & Co. KG
+enabled-by: true
+glossary-type: term
+links:
+- role: glossary-member
+  uid: group
+term: delegation requirement
+text: |
+  A requirement which states that a directive performs a behaviour as
+  specified by the specification of a lower layer.  It names how the directive
+  forms each input of that specification.
+type: glossary
