@@ -197,6 +197,12 @@ section and unpack the package archive.
 
 The package includes the following technical notes:
 
+* ${/pkg/deployment/doc-sdh:/cite-long}
+
+  * `<${/pkg/deployment/doc-sdh:/directory:relpath %(*:/directory)}/sdh.pdf>`__
+
+  * `<${/pkg/deployment/doc-sdh:/directory:relpath %(*:/directory)}/index.html>`__
+
 * ${/ref/tn/qt-109-r6:/cite-long}
 
   * `<${/pkg/deployment/doc-tn-qt:/file:relpath %(*:/directory)}>`__
