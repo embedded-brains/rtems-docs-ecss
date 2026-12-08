@@ -1585,6 +1585,17 @@ Before you consider an action requirement finished:
   of its class or skips with `$${.:skip}`. The code sets a valid value also on
   the path of the skip. Each representative still runs in some variant, and the
   rationale states each skip.
+- [ ] A delegation to a lower layer is stated once, either by a delegation
+  requirement with a test case of its own or by a post-condition state of the
+  action requirement of the directive. A delegation requirement has a
+  where-list which names each input of the item of the lower layer. A
+  post-condition state states a delegation only where the pre-conditions select
+  the where-list.
+- [ ] An input which the directive and the lower layer both read is a
+  pre-condition of both.
+- [ ] A result of the lower layer to which the directive reacts is a
+  pre-condition of the directive, with one state for each result. The
+  post-conditions of the directive state the status which it returns.
 - [ ] `specwareview --filter action-compact-table` was captured before and
   after any transition-map rewrite, and the diff is empty. After a merge of
   states, the merged state has the entries of each state which it replaces.
@@ -1601,7 +1612,7 @@ content from this chapter.
 ## Reuse a test from another item
 
 This is an advanced topic. This section shows how to call an existing test from
-a new action requirement.
+a new item.
 
 RTEMS implements many mechanisms once, in its SuperCore. A directive is often a
 thin wrapper around a SuperCore object, for example a SuperCore mutex, a
@@ -1612,6 +1623,14 @@ A new test for a directive that is based on such a SuperCore object can simply
 reuse the existing action requirement's test. There is no need to define the
 requirement and implement the test again, especially as these SuperCore tests
 are often complex.
+
+A directive which leaves a behaviour to such an object delegates it, and a
+@`/glossary/delegation-requirement:/term` states the delegation, see
+{ref}`DelegationRequirement`. The validation of a delegation takes one of two
+forms. By default, a test case of its own calls the test of the lower item once
+for each delegation. In the second form, a post-condition state of an action
+requirement calls it. This section shows the mechanics of both forms. The rule
+which decides between them is in {ref}`UnitVerificationTests`.
 
 ### An example across three layers
 
@@ -1681,12 +1700,13 @@ links:
 - role: function-implementation
   uid: /score/sem/req/surrender
 - role: requirement-refinement
-  uid: sys-lock
+  uid: sys-lock-semaphore
 # ...
 text: |
   The $${../if/sys-lock-semaphore-post:/name} directive shall surrender the
-  counting modulo semaphore as specified by
-  $${/score/sem/req/surrender:/spec}.
+  semaphore as specified by $${/score/sem/req/surrender:/spec} where the semaphore
+  is a $${/glossary/countingmodulosemaphore:/term} and the thread queue of the
+  semaphore uses the priority discipline.
 ```
 
 ```{raw} latex
@@ -1769,7 +1789,95 @@ The generated function takes one parameter, `tq_ctx`, of type `TQSemContext *`.
 This is why the check above prepares a `TQSemContext` before it calls
 `$${<uid>:/test-run}`.
 
+### Write a delegation requirement
+
+The item `newlib/req/sys-lock-semaphore-post` of the previous section is a
+delegation requirement with a single delegation. Its where-list names two
+inputs of the lower layer, the semaphore variant and the discipline of the
+thread queue. `_Semaphore_Post()` has no parameter for them, so each clause
+names a fixed value. A where-clause therefore states either a value which the
+directive takes from its caller or a value which the directive fixes. To write
+a delegation requirement with a test case of its own, follow these steps. The
+example is `rtems/task/req/create-thread-initialize`, which delegates the
+thread initialization of `rtems_task_create()` to
+`score/thread/req/initialize`.
+
+1. List the inputs of the item of the lower layer. An input is a value which
+   passes between the test runner and its caller. Either the caller sets it in
+   the run parameters before the call, or a handler of the caller receives it
+   from the runner and passes it to the directive. For
+   `score/thread/req/initialize`, the create handler receives a request with
+   the name, the priority and the other thread attributes, and it calls the
+   directive with them. A pre-condition which the runner prepares on its own,
+   such as `FPContext` or `CreateExt`, is no input, because the directive does
+   not form it.
+
+2. Create a requirement item with `functional-type: function`. Link the
+   interface of the directive with the role `interface-function` and the item
+   of the lower layer with the role `function-implementation`.
+
+3. Write the text. Name the behaviour, add `as specified by $${<uid>:/spec}`,
+   and add one "where" clause for each input. A clause which you cannot write
+   shows an input which the directive does not control. In that case, check
+   whether the directive needs an action requirement of its own for it.
+
+   ```{raw} latex
+   \begin{footnotesize}
+   ```
+
+   ```{code-block} yaml
+   ---
+   linenos:
+   ---
+   links:
+   - role: interface-function
+     uid: ../if/create
+   - role: function-implementation
+     uid: /score/thread/req/initialize
+   # ...
+   text: |
+     The $${../if/create:/name} directive shall initialize the thread of the
+     task as specified by $${/score/thread/req/initialize:/spec} where the
+     $${../if/create:/params[0]/name} parameter specifies the object name,
+     where the $${../if/create:/params[1]/name} parameter specifies the
+     priority, [...] where the task stack allocator provides the stack area,
+     and where the task stack deallocator is the stack free handler.
+   ```
+
+   ```{raw} latex
+   \end{footnotesize}
+   ```
+
+4. Count the delegations. A delegation is one combination of the ways in which
+   the directive forms the inputs, such as a storage free handler which is
+   present or absent. A directive which forms one input in two ways and another
+   input in three ways has six delegations, because the lower layer gets
+   another set of inputs in each combination.
+
+5. Create a test case item below `val/`, or extend one. Give it one test action
+   for each delegation. Each action prepares the parameters of the runner as
+   the where-list states, calls `$${<uid>:/test-run}`, and links the delegation
+   requirement with the role `validation`.
+
+6. Check each input of the directive against the action requirement of the
+   directive. An input which the directive reads in its own code needs a
+   pre-condition there, also where the item of the lower layer varies it.
+
+7. Check each result of the lower layer to which the directive reacts. Give
+   the action requirement of the directive a pre-condition with one state for
+   each result. Its post-conditions state what the directive does in each
+   case, including the status which it returns. Without this pre-condition, no
+   test fails when the directive keeps a lock or returns the wrong status after
+   a rejection. The where-list names only inputs, so the mapping of a result to
+   a status never appears in it.
+
 ### Invoke another item's test from an action requirement
+
+Use this form only where the pre-conditions of the action requirement select
+the where-list of the delegation, so that each variant which reaches the
+post-condition state is a delegation. Otherwise the map of the lower layer runs
+again and again with the same parameters, and the run time grows without a new
+check.
 
 `rtems/sem/req/release` is a full action requirement, with its own
 pre-conditions, post-conditions, and transition-map for
@@ -1858,9 +1966,11 @@ can call a lower-level `tr-` test, as `rtems/sem/req/release` does for
    `function-implementation` link from a similar item.
 2. Read the item's `test-header` attribute. It gives the parameter list of the
    generated `...:/test-run` function, and the header that declares it.
-3. Decide whether your new item needs its own transition-map, or whether a
-   simple reuse is enough, as `newlib/req/sys-lock-semaphore-post` does.
-4. For a simple reuse:
+3. Decide whether a delegation requirement with a test case of its own is
+   enough, as for `newlib/req/sys-lock-semaphore-post`, or whether the
+   pre-conditions of your item select the where-list of the delegation. Only in
+   the second case, call the test from your own transition-map.
+4. For a delegation requirement with a test case of its own:
    1. Add a `function-implementation` link to the requirement item. Write a
       `text` that reads `... as specified by $${<uid>:/spec}`.
    2. Extend or create a validation test item below `val/`. Add the reused
