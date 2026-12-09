@@ -38,9 +38,9 @@ Before you start, wait until the Olympos run of the pull request has ended.
    Both fixes rewrite the commits of the contributor, so you cannot make them
    yourself without taking over the branch.
 
-3. Check the target branch. A pull request of a contributor targets
-   `eb/qual`. A pull request against `eb/main` needs a reason which concerns
-   all branches, see {ref}`WorkMain`.
+3. Check the target branch. A pull request of a contributor targets `eb/qual`.
+   A pull request against `eb/main` needs a reason which concerns all branches,
+   see {ref}`WorkMain`.
 
 4. Ask whether a merge request on gitlab.rtems.org exists for the commits of
    the `source` category. It is welcome but not a condition of the merge, see
@@ -85,9 +85,10 @@ Harmonia then opens a merge pull request which brings the change into
 ## Handle the merge pull request
 
 Harmonia brings each change of `eb/main` into `eb/qual` through a merge pull
-request. Most merge pull requests merge by themselves once the checks of
-`eb/qual` pass. Your part is to read them, and to resolve a merge which
-Harmonia cannot decide.
+request. Your part is to read it, to merge it once the checks of `eb/qual`
+pass, and to resolve a merge which Harmonia cannot decide. Merge it with
+"Create a merge commit". A rebase or a squash copies the commits of `eb/main`,
+and the next merge pull request offers them again.
 
 To read a merge pull request, start with its body. It lists each build item
 whose conflict Harmonia resolved in the `objextra` sibling. The diff does not
@@ -101,6 +102,10 @@ which lists a file which the merge deleted. To resolve such a merge:
 
 1. Merge `eb/main` into a new branch from `eb/qual`:
 
+   ```{raw} latex
+   \begin{footnotesize}
+   ```
+
    ```{code-block} none
    ---
    linenos:
@@ -108,6 +113,10 @@ which lists a file which the merge deleted. To resolve such a merge:
    $ git fetch eb
    $ git switch -c harmonia/main eb/eb/qual
    $ git merge eb/eb/main
+   ```
+
+   ```{raw} latex
+   \end{footnotesize}
    ```
 
 2. For each conflict, decide whether the change belongs in the pre-qualified
