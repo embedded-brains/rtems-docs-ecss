@@ -23,39 +23,49 @@
     grouplabel/.style={font=\footnotesize\bfseries, text=gray!70!black},
     edge/.style={-{Stealth[length=2.5mm]}, thick, draw=flow},
     note/.style={font=\scriptsize, align=center, fill=white,
-      inner sep=1pt}]
+      inner sep=1pt},
+    innernote/.style={note, fill=groupfill},
+    mainonly/.style={dashed}]
 
   \node[job] (argos) at (0,0) {\textbf{Argos}\\inspect the change set};
-  \node[job] (hephaistos) at (4.4,0)
+  \node[job, mainonly] (atlas) at (4.4,0)
+    {\textbf{Atlas}\\build the CI image\\Ubuntu 24.04, 26.04};
+  \node[job, mainonly] (hephaistos) at (4.4,-2.1)
     {\textbf{Hephaistos}\\build the tools\\13 architectures};
   \node[job] (zerberus) at (8.8,2.1)
     {\textbf{Zerberus}\\build, test, package\\4 BSPs};
   \node[job] (sisyphos) at (8.8,0)
-    {\textbf{Sisyphos}\\build all BSPs, run\\the simulator tests};
+    {\textbf{Sisyphos}\\build all BSPs, test\\one BSP per family};
   \node[job] (daidalos) at (8.8,-2.1)
     {\textbf{Daidalos}\\build and test\\5 special configurations};
-  \node[store] (tools) at (4.4,-2.1) {tools package};
+  \node[store] (image) at (4.4,2.1) {CI image};
+  \node[store] (tools) at (4.4,-4.2) {tools package};
 
   \node[job] (themis) at (-4.6,2.1)
     {\textbf{Themis}\\export all items\\of \texttt{eb/qual}};
   \node[store] (export) at (-4.6,0) {export of the base};
-  \node[job] (hermes) at (0,-4.4)
+  \node[job] (hermes) at (0,-6.7)
     {\textbf{Hermes}\\comment on the\\pull request};
 
   \begin{scope}[on background layer]
-    \node[group, fit=(argos)(hephaistos)(zerberus)(sisyphos)(daidalos)
-      (tools), inner ysep=6mm] (olympos) {};
+    \node[group, fit=(argos)(atlas)(hephaistos)(zerberus)(sisyphos)
+      (daidalos)(image)(tools), inner ysep=6mm] (olympos) {};
   \end{scope}
   \node[grouplabel, anchor=north west] at (olympos.north west) {Olympos};
+  \node[font=\scriptsize, anchor=south east, align=right, inner sep=2mm]
+    at (olympos.south east)
+    {dashed: only for \texttt{eb/main}\\and the pull requests against it};
 
   \draw[edge] (themis) -- node[note, right] {saves} (export);
   \draw[edge] (export) -- node[note, above] {restores} (argos);
-  \draw[edge] (argos) -- node[note, above] {needs} (hephaistos);
-  \draw[edge] (hephaistos) -- node[note, right] {publishes} (tools);
-  \draw[edge] (hephaistos.east) ++(0,0) -- ++(5mm,0) |- (zerberus.west);
-  \draw[edge] (hephaistos) -- (sisyphos);
-  \draw[edge] (hephaistos.east) -- ++(5mm,0) |- (daidalos.west);
-  \draw[edge] (argos) -- node[note, right, pos=0.3] {inspection report}
+  \draw[edge] (argos) -- node[innernote, above] {needs} (atlas);
+  \draw[edge] (atlas) -- node[innernote, right] {publishes} (image);
+  \draw[edge] (atlas) -- node[innernote, right] {needs} (hephaistos);
+  \draw[edge] (hephaistos) -- node[innernote, right] {publishes} (tools);
+  \draw[edge] (hephaistos.east) -- ++(5mm,0) |- (zerberus.west);
+  \draw[edge] (hephaistos.east) -- ++(5mm,0) |- (sisyphos.west);
+  \draw[edge] (hephaistos) -- (daidalos);
+  \draw[edge] (argos) -- node[innernote, right, pos=0.2] {inspection report}
     (hermes);
   \draw[edge] (zerberus.east) -- ++(8mm,0) |- node[note, pos=0.75, below]
     {package summaries} (hermes.east);
