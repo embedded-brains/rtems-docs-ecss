@@ -102,8 +102,8 @@ text and code:
 
   - Incorrect: `# Set Up The Build Environment`
 
-- **Colon**: The part of a heading after a colon reads as a heading of its
-  own, so its first word starts with a capital letter. A code literal keeps its
+- **Colon**: The part of a heading after a colon reads as a heading of its own,
+  so its first word starts with a capital letter. A code literal keeps its
   case.
 
   - Correct: `## Step 1: Scaffold the requirement`
@@ -470,13 +470,30 @@ keys. Use the following syntax:
 - Citation group as a list:
   `$${/pkg/component:/cite-group:<citation-group-key>,flat=0}`
 
+- Citation group in the short form:
+  `$${/pkg/component:/cite-group:<citation-group-key>,form=short}`
+
 A citation group which targets a @`/spec/pkg-sphinx-document:/spec-name` item
 may address a specific area of the cited document. The `label`, `name`, and
 `path` attributes of the link define this area.
 
-Example:
+The default long form prints the title of each cited document. A paragraph with
+several citation groups becomes hard to read. Use the short form where the
+sentence already names the document. The short form prints the name of the
+cited area as a link, followed by the citation. A member without a `label` or a
+`name` prints its citation alone. The bibliography entry of the citation gives
+the full title.
+
+The sentence names the document through a substitution, for example the
+glossary term of the document. Never write the title of a document as text. The
+substitution takes the name from an item, so the text cannot differ from it,
+and it adds the term to the glossary of the citing document.
+
+Examples:
 
 - `... in the $${/pkg/component:/cite-group:<citation-group-key>}.`
+
+- `The $${/glossary/svr:/term} reports the code coverage, see $${/pkg/component:/cite-group:svr-test-coverage,form=short}.`
 
 A citation with an unknown item UID fails the build. The error names the item
 UID and the document item it resolved against. A citation group with an unknown
