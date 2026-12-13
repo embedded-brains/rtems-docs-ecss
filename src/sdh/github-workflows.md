@@ -115,9 +115,12 @@ not fail the check, but it tells you that the merge request will need a rebase.
 
 ## Workflows
 
-Four workflows carry a change. Olympos checks it, and Hermes reports the result
+Six workflows carry a change. Olympos checks it, and Hermes reports the result
 on the pull request. Harmonia keeps `eb/qual` in step with `eb/main`, and
-Themis prepares a reference for the checks of Olympos.
+Themis prepares a reference for the checks of Olympos. Metis checks the static
+analysis tools themselves. Prometheus brings the RTEMS mainline into the eb
+repository, so that the checks of Olympos can also examine a merge request of
+the rtems.org repository.
 
 (WorkflowOlympos)=
 
@@ -148,6 +151,19 @@ provides the CI image for Ubuntu 24.04 and 26.04. You can build the same image
 on your own machine, as `CONTRIBUTING.md` describes. A package build outside of
 GitHub then uses the same host packages and analysis tools as the CI.
 
+The file `tooling/Dockerfile` of `eb/main` describes the CI image, and it needs
+nothing but the eb repository and public source archives. Its first stage
+builds the static analysis tools after the recipe in `spec-pkg-analyzers/`:
+Cppcheck with fixes for constructs of the RTEMS sources, the Clang Static
+Analyzer of LLVM with the Z3 solver, and nopinion. A tool with fixes of its own
+carries a version suffix, such as `2.22.0+eb.1` for Cppcheck and the vendor
+name `EB` for Clang. The CI image keeps only the stripped tools and their
+license summary in `/opt/analyzers/`. It checks the versions which the tools
+report, so a recipe and an image cannot drift apart unnoticed. The make items
+of the analyses check the version once more in each log which a tool writes.
+Two further stages export the source of the tools, which their GPL license
+requires, and add the document tools for a local package build.
+
 Next, Hephaistos builds the tools of 13 architectures and publishes them as a
 package. The other jobs fetch the tools from this package.
 
@@ -163,7 +179,10 @@ Three jobs build and test RTEMS with these tools:
 - Zerberus builds, tests and packages the pre-qualified RTEMS of four BSPs. It
   builds the gr712rc package in the CI image for Ubuntu 26.04 and the others in
   the one for Ubuntu 24.04. Each run thus checks the package build on both
-  Ubuntu versions.
+  Ubuntu versions. On `eb/qual`, Zerberus also runs Cppcheck, the Clang Static
+  Analyzer and nopinion on the pre-qualified sources of each package. Each
+  finding needs an inspection, so a pull request which brings a new finding
+  fails until you dispose of it, see {ref}`InspectionsDisposeFindings`.
 
 - Sisyphos builds all BSPs of each architecture. Several BSPs share the same
   code, so Sisyphos tests only one BSP of each processor family and simulator.
@@ -229,6 +248,128 @@ Without a stored result, Argos exports all items of the base itself, which
 takes longer. Themis also fails when its export changes a generated file. A
 commit of `eb/qual` then left a generated file stale.
 
+(WorkflowMetis)=
+
+### Metis
+
+A static analysis tool which misses a defect gives no sign of it. Its report
+simply has one finding fewer, and no inspection can notice a finding which was
+never reported. A new version of Cppcheck or of the Clang Static Analyzer, or a
+new option in the make item of an analysis, can therefore weaken the analysis
+silently. Metis checks the analysis tools themselves. It seeds known defects
+into the pre-qualified sources and verifies that the tools still report them.
+
+Metis runs for a pull request against `eb/qual` and for a push to `eb/qual`
+which changes the make items of the analyses, the seeded defects or the Metis
+tooling. The make items name the expected version of each tool, so a new tool
+version always passes Metis first. Metis also runs once a week, because the
+sources move on and a seeded defect may no longer apply to them. GitHub starts
+a scheduled run only from the workflow file of the default branch, so the
+workflow file lives on `eb/main`. Its scheduled run checks out `eb/qual`, which
+holds the seeded defects and the make items of the analyses. The run writes a
+table with one row per seeded defect and tool into the summary of the run.
+
+(WorkflowMetisSeededDefects)=
+
+#### Seeded defects
+
+Each seeded defect is a patch file in `tooling/seeded-defects/` of `eb/qual`.
+The patch changes one function of the pre-qualified sources. For example, it
+drops the check of a status, reads a variable before it is set, or indexes one
+element past the end of an array. The trailers `Cppcheck:` and `Clang:` in the
+message of the patch state what each tool has to report, such as
+`Clang: found unix.Malloc`. A trailer takes one of three expectations:
+
+```{table}
+---
+class: longtable
+widths: 25,75
+---
+| Expectation     | Meaning                                                                                        |
+| --------------- | ---------------------------------------------------------------------------------------------- |
+| `found <rule>`  | The tool reports a new finding of the rule in the patched function.                            |
+| `absent <rule>` | The tool is not expected to report the rule there. Metis marks such a finding in its report.   |
+| `complete`      | The patched unit compiles, and the tool analyses it to the end.                                |
+```
+
+The command `make metis` performs the check for `riscv/gr765`, the default
+package of the Makefile. This BSP is the only 64-bit target of the analyses.
+Metis builds the BSP and runs the commands of the make items of the analyses
+once on the unchanged sources. This baseline holds the findings which the tree
+already has. Then Metis applies one seeded defect after the other, analyses the
+changed unit again and restores the tree. Only a finding which the baseline
+lacks counts for the seeded defect, so the inspected findings of the tree do
+not interfere.
+
+Metis builds RTEMS with the warnings `-Wall -Wextra`, but without `-Werror`.
+GCC warns about several seeded defects, and `-Werror` would stop the build
+before the analysis sees them. A seeded defect fails as well when its unit does
+not reach the analysis. Cppcheck reports a syntax error in a header only once
+for all units which include it. Metis therefore fails on each fatal message of
+Cppcheck, wherever it points, and it checks the baseline in the same way.
+
+To change the analysis tools, open a pull request which raises the expected
+version in the make items. Metis then runs with the new tools. If a seeded
+defect which the old version found is missing, the run fails. You then decide
+whether the new version is acceptable. A changed expectation in a patch file is
+part of the pull request, so the review sees the decision.
+
+(WorkflowMetisCalibration)=
+
+#### Calibration
+
+The expectations of the seeded defects come from a calibration with the tools
+of the CI image. The seeded defects cover common defect kinds of C code:
+missing checks of an allocation result, a return status or a table entry,
+uninitialized values, off-by-one indices and bounds, a division by zero, an
+inverted error condition, a use after free, a leak and a signed overflow.
+
+Cppcheck finds the defects which are visible within one function: an unread
+variable, an uninitialized variable and an index beyond a fixed array. The
+Clang Static Analyzer follows the paths through a translation unit. It also
+finds a use after free, the dereference of a NULL value which a function of the
+same unit returns, and a NULL argument which an inverted error condition passes
+on. Neither tool finds a defect which needs the knowledge of another
+translation unit or of the application configuration, such as the missing check
+of a table entry which the configuration provides. The expectation of such a
+seeded defect is `complete`. It still verifies that the tools analyse the unit,
+but tests and reviews have to find the defect itself.
+
+With its default checkers, the Clang Static Analyzer missed the out-of-bounds
+accesses. Its make item therefore enables the checkers `security.ArrayBound`
+and `security.PointerSub`, follows loops for more iterations, explores more
+paths and reports the paths through a NULL return value. It checks each report
+with the Z3 solver, which removes a path that is impossible with exact integer
+arithmetic. Z3 judges the path of the seeded division by zero impossible and
+removes its report. This loss is acceptable, because the same check keeps the
+false reports of impossible paths out of the analysis results. The stricter
+options make the analysis slower. A pull request which changes the analysed
+sources of a configuration repeats its full analysis.
+
+The CI image builds Cppcheck with three fixes. One of them lets Cppcheck read a
+register variable with an assembler label and an initializer. The SPARC and
+RISC-V sources use this construct, and an unfixed Cppcheck stops with a syntax
+error in each unit which includes it. A seeded defect with this construct
+guards the fix. The other two fixes concern a library configuration and the
+MISRA addon, which the analyses do not use, so no seeded defect can reach them.
+
+(WorkflowPrometheus)=
+
+### Prometheus
+
+Prometheus lets you check a merge request of the rtems.org repository with the
+CI of the eb repository. Every night, it mirrors the main branch of the
+rtems.org repository into the branch `rtems.org/main` of the eb repository. It
+then merges that branch into `rtems.org/ci`. This branch is the RTEMS mainline
+plus the overlay of `eb/main`, which is the set of files that build and test
+RTEMS. A pull request against `rtems.org/ci` therefore runs Olympos on a change
+of the RTEMS mainline.
+
+A push with the token of a workflow starts no other workflow. Prometheus
+therefore starts Olympos on `rtems.org/ci` itself after each push. It warns
+when the overlay of `rtems.org/ci` differs from `eb/main`. A maintainer then
+updates the overlay with `make overlay`.
+
 (GitHubWorkflowsExample)=
 
 ## Worked example
@@ -277,6 +418,8 @@ widths: 13,29,29,29
 | Hermes   | the end of an Olympos run of a pull request          | one comment on the pull request                    | never. Without an open pull request, it comments nothing |
 | Harmonia | a push to `eb/main`, a manual run                    | the branch `harmonia/main` and a merge pull request | a conflict needs a decision, or a build item lists a deleted file |
 | Themis   | a push to `eb/qual`, a manual run for one commit     | the stored export result of the commit             | the export changes a generated file                     |
+| Metis    | a push to or a pull request against `eb/qual` which changes the seeded defects, the analysis make items or the Metis tooling, a weekly run, a manual run | one row per seeded defect and tool in the summary of the run | a tool misses an expected finding, or a seeded defect does not apply, compile or reach the analysis |
+| Prometheus | a nightly run, a manual run                        | the branches `rtems.org/main` and `rtems.org/ci`, an Olympos run of `rtems.org/ci` | `rtems.org/ci` is missing, or the merge of the mainline conflicts |
 ```
 
 ```{table}
@@ -289,7 +432,7 @@ widths: 15,85
 | Argos      | inspects each commit of a pull request                                        |
 | Atlas      | builds the CI image for Ubuntu 24.04 and 26.04, only for `eb/main` and the pull requests against it |
 | Hephaistos | builds the tools of 13 architectures and publishes them as a package, only for `eb/main` and the pull requests against it |
-| Zerberus   | builds, tests and packages the pre-qualified RTEMS of four BSPs               |
+| Zerberus   | builds, tests and packages the pre-qualified RTEMS of four BSPs, and on `eb/qual` analyses its sources |
 | Sisyphos   | builds all BSPs of an architecture and tests one BSP of each processor family and simulator, arm in two groups |
 | Daidalos   | builds and tests five special configurations                                  |
 ```
@@ -310,7 +453,7 @@ widths: 25,40,35
 | --------------------------- | ---------------------------------------------- | ----------------------------------- |
 | CI image                    | the host packages and the static analysis tools of one Ubuntu version | Atlas, for a push or a manual run of `eb/main`, and for a pull request against `eb/main` from a branch of the eb repository |
 | tools package               | the tools of one architecture and their source | Hephaistos, for a push or a manual run of `eb/main` |
-| workspace                   | the package workspace of one BSP               | Zerberus, for a push                |
+| workspace                   | the package workspace of one BSP, under a key which contains the digest of the CI image | Zerberus, for a push                |
 | build directory, test logs  | the build and the test reports of one job      | Sisyphos and Daidalos, for a push   |
 | export result               | the export of all items of an `eb/qual` commit | Themis                              |
 ```
