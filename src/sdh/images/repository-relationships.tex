@@ -60,7 +60,7 @@
   \node[sitelabel, anchor=north west] at (github.north west) {GitHub};
   \node[sitelabel, anchor=north west] at (gitlab.north west) {GitLab};
 
-  \draw[edge] (ebmain) -- node[note, above] {Harmonia} (ebqual);
+  \draw[edge] (ebmain) -- node[note, above, yshift=1pt] {Harmonia} (ebqual);
   \draw[edge] (ghfork) -- node[note, right] {pull request} (ebqual);
   \draw[edge] (glfork) -- node[note, right] {merge request} (rtemsorg);
   \draw[edge] (tree) -| node[note, pos=0.25, below] {push} (ghfork);

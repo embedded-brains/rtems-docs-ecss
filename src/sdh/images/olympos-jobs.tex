@@ -15,7 +15,8 @@
     font=\small,
     node distance=6mm and 12mm,
     job/.style={draw=ebblue, fill=boxfill, rounded corners=2pt,
-      minimum width=32mm, minimum height=12mm, align=center},
+      minimum width=32mm, minimum height=12mm, align=center,
+      inner xsep=2mm},
     store/.style={draw=gray, fill=white, minimum width=30mm,
       minimum height=9mm, align=center, font=\footnotesize},
     group/.style={draw=gray, fill=groupfill, rounded corners=4pt,
@@ -33,7 +34,7 @@
   \node[job, mainonly] (hephaistos) at (4.4,-2.1)
     {\textbf{Hephaistos}\\build the tools\\13 architectures};
   \node[job] (zerberus) at (8.8,2.1)
-    {\textbf{Zerberus}\\build, test, package\\4 BSPs};
+    {\textbf{Zerberus}\\build, test, analyse,\\package 4 BSPs};
   \node[job] (sisyphos) at (8.8,0)
     {\textbf{Sisyphos}\\build all BSPs, test\\one BSP per family};
   \node[job] (daidalos) at (8.8,-2.1)
