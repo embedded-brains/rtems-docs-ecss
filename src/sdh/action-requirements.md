@@ -1301,6 +1301,335 @@ widths: 60,40
 {ref}`SpecTypeActionRequirementItemType` define the attributes
 `representatives` and `representative-products`.
 
+(ActionRequirementsDeviceDriver)=
+
+## Specify a device driver
+
+A device driver is usually a state machine. The device keeps its state in its
+registers and its buffers, and the driver keeps a part of it in its own data.
+Each function of the driver is an event of this state machine. Its outcome
+depends on the current state and on its arguments, and it moves the device to
+the next state. This is the structure of an action requirement. The states of
+the device become pre-condition states, the function becomes the trigger
+action, and the next state becomes a post-condition. Action requirements are
+therefore a perfect match for device drivers.
+
+This section invents a small device, so that the steps stay free of the details
+of a real one. It shows how you derive the action requirement from the state
+machine and how the test puts the device into each state.
+
+### A UART with a transmit FIFO
+
+The device is a @`/glossary/uart:/term` with a transmit
+@`/glossary/fifo:/term` of four characters. The driver writes a character to
+the register `DATA`, and the device appends it to the FIFO. The shift register
+takes the oldest character from the FIFO and sends it on the transmit line. The
+flag `TXFULL` of the register `STATUS` tells the driver that the FIFO has no
+free place.
+
+```{figure} ../images/ar-uart-device.*
+---
+alt: The driver writes DATA and reads STATUS, the FIFO feeds the shift register
+width: 100%
+---
+The UART with a transmit FIFO which holds two characters
+```
+
+The driver provides `uart_write()`. It does not block. It writes characters
+until either all `n` characters are in the FIFO or the FIFO is full, and it
+returns the count of written characters through `written`:
+
+```{raw} latex
+\begin{footnotesize}
+```
+
+```{code-block} c
+---
+linenos:
+emphasize-lines: 8,13
+---
+uart_status uart_write(
+  uart_device *dev, const char *buf, size_t n, size_t *written )
+{
+  size_t i;
+
+  *written = 0;
+
+  if ( !dev->is_open ) {
+    return UART_NOT_OPEN;
+  }
+
+  for ( i = 0; i < n; ++i ) {
+    if ( ( uart_read_status( dev->regs ) & UART_STATUS_TXFULL ) != 0 ) {
+      break;
+    }
+
+    uart_write_data( dev->regs, (unsigned char) buf[ i ] );
+  }
+
+  *written = i;
+  return UART_OK;
+}
+```
+
+```{raw} latex
+\end{footnotesize}
+```
+
+Line 8 depends on the state of the driver, and line 13 depends on the state of
+the device. The fill level of the FIFO and the count `n` together decide how
+many characters the call writes. The free space of the FIFO is its depth minus
+its fill level.
+
+### Derive the requirement from the state machine
+
+Draw the state machine before you write the item. The following figure shows
+the states of the device which `uart_write()` can see. The solid edges are
+calls of `uart_write()`. The dashed edges belong to other functions and to the
+transmitter, so this requirement does not cover them:
+
+```{figure} ../images/ar-uart-states.*
+---
+alt: The states Closed, Empty, Partial and Full of the UART
+width: 100%
+---
+The state machine of the UART as `uart_write()` sees it
+```
+
+The nodes of the diagram become the states of the pre-condition `State`. The
+conditions on `n` in the labels of the solid edges become the states of the
+pre-condition `Count`: `Zero` for a count of zero, `BelowFree` for a positive
+count below the free space and `AtLeastFree` for a count of at least the free
+space. The specification has one outcome for each of these classes. The code
+takes a different path on the two sides of a count equal to the free space, so
+`AtLeastFree` runs this edge through the representatives `Equal` and `Above`,
+see {ref}`ActionRequirementsMerge`. The post-condition `Fifo` states the fill
+level after the call. Its state `Unchanged` stands for the self-loops with a
+count of zero. The post-conditions `Status` and `Written` record the return
+value and the count of written characters.
+
+The following figure shows the transition map as a grid. Each cell is an edge
+of the state machine:
+
+```{figure} ../images/ar-uart-map.*
+---
+alt: The transition map of uart_write as a grid of State against Count
+width: 90%
+---
+The transition map of `uart_write()`
+```
+
+Two properties of the grid reappear in the item. The row `Closed` has one
+outcome, because the driver returns before it reads the device. The cell of a
+full FIFO with a count below the free space cannot occur, because the free
+space is zero. It gets a skip reason, see {ref}`ActionRequirementsSkipVsNA`.
+All other cells follow from three rules, so one descriptor with
+`if`/`then`/`else` holds them, and a second descriptor holds the skip reason.
+The pre-conditions and the transition map read as follows:
+
+```{raw} latex
+\begin{footnotesize}
+```
+
+```{code-block} yaml
+---
+linenos:
+---
+pre-conditions:
+- name: State
+  states:
+  - name: Closed
+    test-code: |
+      ctx->device.is_open = false;
+      ctx->model.level = 0;
+    text: |
+      While the device is closed.
+  - name: Empty
+    test-code: |
+      ctx->device.is_open = true;
+      ctx->model.level = 0;
+    text: |
+      While the device is open, while the transmit FIFO is empty.
+  - name: Partial
+    test-code: |
+      ctx->device.is_open = true;
+      ctx->model.level = UART_FIFO_DEPTH / 2;
+    text: |
+      While the device is open, while the transmit FIFO is neither empty nor
+      full.
+  - name: Full
+    test-code: |
+      ctx->device.is_open = true;
+      ctx->model.level = UART_FIFO_DEPTH;
+    text: |
+      While the device is open, while the transmit FIFO is full.
+  test-epilogue: null
+  test-prologue: null
+- name: Count
+  states:
+  - name: Zero
+    test-code: |
+      ctx->n = 0;
+    text: |
+      While the `n` parameter is zero.
+  - name: BelowFree
+    test-code: |
+      ctx->n = UART_FIFO_DEPTH - ctx->model.level - 1;
+    text: |
+      While the `n` parameter is greater than zero and less than the free
+      space of the transmit FIFO.
+  - name: AtLeastFree
+    representatives:
+    - name: Equal
+      test-code: |
+        ctx->n = UART_FIFO_DEPTH - ctx->model.level;
+    - name: Above
+      test-code: |
+        ctx->n = UART_FIFO_DEPTH - ctx->model.level + 1;
+    text: |
+      While the `n` parameter is greater than or equal to the free space of
+      the transmit FIFO.
+  test-epilogue: null
+  test-prologue: null
+skip-reasons:
+  NoFreeSpace: |
+    A full transmit FIFO has no free space, so no positive count is less than
+    the free space.
+transition-map:
+- enabled-by: true
+  post-conditions:
+    Status:
+    - if:
+        pre-conditions:
+          State: Closed
+      then: NotOpen
+    - else: Ok
+    Written:
+    - if:
+      - post-conditions:
+          Status: NotOpen
+      - pre-conditions:
+          Count: Zero
+      then: Zero
+    - if:
+        pre-conditions:
+          Count: BelowFree
+      then: Count
+    - else: Free
+    Fifo:
+    - if:
+      - post-conditions:
+          Status: NotOpen
+      - pre-conditions:
+          Count: Zero
+      then: Unchanged
+    - if:
+        pre-conditions:
+          Count: BelowFree
+      then: Partial
+    - else: Full
+  pre-conditions:
+    State: all
+    Count: all
+- enabled-by: true
+  post-conditions: NoFreeSpace
+  pre-conditions:
+    State:
+    - Full
+    Count:
+    - BelowFree
+```
+
+```{raw} latex
+\end{footnotesize}
+```
+
+### Control the device from the test
+
+A test of a driver has a problem which a test of a kernel directive does not
+have. The pre-condition states live in the hardware, and the real transmitter
+empties the FIFO while the test prepares the next state. The test therefore
+replaces the device with a register model. A register model is test code which
+behaves like the registers of the device. The driver reads and writes its
+registers only through `uart_read_status()` and `uart_write_data()`, and the
+test build links the model in their place. These two functions are therefore
+external functions, and the test of the driver does not run their real code.
+They need a test of their own on the target. `register_model_of()` returns the
+model of a register block. The model keeps the fill level of the FIFO in the
+test context and never transmits a character. The FIFO
+therefore changes only through the trigger action:
+
+```{raw} latex
+\begin{footnotesize}
+```
+
+```{code-block} c
+---
+linenos:
+---
+uint32_t uart_read_status( uart_regs *regs )
+{
+  register_model *model = register_model_of( regs );
+
+  return model->level == UART_FIFO_DEPTH ? UART_STATUS_TXFULL : 0;
+}
+
+void uart_write_data( uart_regs *regs, unsigned char c )
+{
+  register_model *model = register_model_of( regs );
+
+  T_quiet_lt_sz( model->level, UART_FIFO_DEPTH );
+  model->fifo[ model->level ] = c;
+  ++model->level;
+}
+```
+
+```{raw} latex
+\end{footnotesize}
+```
+
+The model goes into `test-support`, and its state is a member of the test
+context. The pre-condition `State` sets the fill level, as shown above. Each
+state sets it, also `Closed`, so that no run depends on the level which the
+previous run left behind. The pre-condition `Count` reads this level and sets
+the count next to an edge of the free space, as shown above. The `test-action`
+stores the fill level and then calls the driver. The post-conditions `Written`
+and `Fifo` compare the level after the call with this level. `Fifo` also checks
+that the new places of the FIFO hold the first characters of the buffer in
+their order:
+
+```{raw} latex
+\begin{footnotesize}
+```
+
+```{code-block} yaml
+---
+linenos:
+---
+test-action: |
+  ctx->level_before = ctx->model.level;
+  ctx->status = uart_write(
+    &ctx->device, ctx->buf, ctx->n, &ctx->written );
+```
+
+```{raw} latex
+\end{footnotesize}
+```
+
+The model makes each state of the grid reachable, also the full FIFO, which
+the real device leaves as soon as it transmits a character. In this way the
+generated test runs every edge of the state machine of the driver.
+
+The model also sets the limit of the requirement. The transmitter of the model
+never removes a character during the call, so the post-condition `Written`
+states the free space at the start of the call. A real transmitter can remove
+a character while the driver writes, and the driver then writes more
+characters. If your requirement covers this case, add a pre-condition for the
+characters which the transmitter removes during the call. The model then
+removes them when the driver reads the register `STATUS`. Never leave the
+case to the hardware, because then the requirement claims an outcome which the
+test never checks.
+
 ## Reference: The transition-map grammar
 
 This section is a complete reference for the `pre-conditions` and
