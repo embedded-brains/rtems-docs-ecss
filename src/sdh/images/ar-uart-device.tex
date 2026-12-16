@@ -1,0 +1,57 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+%
+% Copyright (C) 2026 embedded brains GmbH & Co. KG
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,backgrounds,positioning,calc,fit}
+\definecolor{ebblue}{HTML}{1F4E79}
+\definecolor{boxfill}{HTML}{EAF1F8}
+\definecolor{codefill}{HTML}{FFF4E0}
+\definecolor{codeline}{HTML}{9C6500}
+\definecolor{groupfill}{HTML}{F5F5F5}
+\definecolor{flow}{HTML}{404040}
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm, font=\small,
+    box/.style={draw=ebblue, fill=boxfill, rounded corners=3pt,
+      minimum height=10mm, align=center, inner xsep=3mm},
+    reg/.style={draw=ebblue, fill=white, minimum width=24mm,
+      minimum height=8mm, align=center},
+    slot/.style={draw=flow, fill=white, minimum width=8mm,
+      minimum height=8mm, font=\ttfamily},
+    used/.style={slot, fill=codefill, draw=codeline},
+    edge/.style={-{Stealth[length=2.5mm]}, thick, draw=flow},
+    lbl/.style={font=\scriptsize, align=center, inner sep=1.5pt}]
+  % Driver
+  \node[box, minimum height=26mm] (drv) at (0,0) {driver\\\texttt{uart\_write()}};
+  % Register block
+  \node[reg] (data) at (42,7) {\texttt{DATA}};
+  \node[reg] (status) at (42,-7) {\texttt{STATUS}\\[-1pt]\scriptsize\texttt{TXFULL}};
+  % Transmit FIFO, the newest character enters on the left
+  \node[slot] (s1) at (68,7) {};
+  \node[slot] (s2) at (76,7) {};
+  \node[used] (s3) at (84,7) {b};
+  \node[used] (s4) at (92,7) {a};
+  \node[lbl, above=1mm of $(s1.north)!0.5!(s4.north)$]
+    (fifolbl) {transmit FIFO, depth 4};
+  % Shift register and line
+  \node[slot, minimum width=14mm, font=\small] (shift) at (114,7) {shift};
+  \coordinate (line) at (136,7);
+  % Device frame
+  \begin{scope}[on background layer]
+    \node[draw=flow!50, fill=groupfill, rounded corners=4pt, inner sep=3mm,
+      fit=(data) (status) (s1) (s4) (fifolbl) (shift)] (uart) {};
+  \end{scope}
+  \node[lbl, anchor=south west] at (uart.south west) {UART};
+  % Flows
+  \draw[edge] (drv.east |- data) -- node[lbl, above] {write} (data.west);
+  \draw[edge] (status.west) -- node[lbl, below] {read} (drv.east |- status);
+  \draw[edge] (data.east) -- (s1.west);
+  \draw[edge] (s4.east) -- (shift.west);
+  \draw[edge] (shift.east) -- node[lbl, above] {TX} (line);
+  \coordinate (fifo) at ($(s1.south)!0.5!(s4.south)$);
+  \draw[edge, dashed] (fifo) |- (status.east);
+  \node[lbl, right] at (fifo |- 0,-1) {full flag};
+\end{tikzpicture}
+\end{document}
