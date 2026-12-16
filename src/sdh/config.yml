@@ -57,6 +57,7 @@ document-components:
   - source/maintainer-tasks.md
   - source/inspection-methods.md
   - source/inspections.md
+  - source/package-configuration.md
   - source/tools.md
   - source/spec-types.md
 - action: copy
