@@ -52,7 +52,9 @@ How can I adopt the QDP to a new BSP, for example leon2?
 --------------------------------------------------------
 
 The QDP provides you with everything to adopt it to a new
-${/glossary/bsp:/term}.  The main RTEMS repositories are included in the QDP.
+${/glossary/bsp:/term}.  For the parts which make up a configuration of the QDP,
+see the ${/pkg/component:/cite-group:sdh-package-configuration}.  The main
+RTEMS repositories are included in the QDP.
 This gives you full access to the project history in all details.  With the
 ${/glossary/rsb:/term} you are able to build the RTEMS tool suite for other
 targets or make updates of the tools.  RTEMS and its ecosystem is documented in
