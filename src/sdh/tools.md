@@ -233,3 +233,41 @@ $ uv run specwareexport --no-application-configuration-code --no-documentation
 ```
 
 @`.:/subprocess:args=specwareexport --help,cwd=%(.:/component/deployment-directory),hide-cwd=1,font-size=-2`
+
+(ToolSpecbuild)=
+
+### specbuild
+
+`specbuild` builds a package from its workspace items, see
+{ref}`SpecTypePackageWorkspaceItemType`. It creates the deployment directory of
+the package and builds each item of the package. A second run builds an item
+again only if one of its inputs changed.
+
+In this project, `make` runs `specbuild` to build the RTEMS ECSS documentation,
+see {ref}`DocumentationGuidelines`.
+
+@`.:/subprocess:args=specbuild --help,cwd=%(.:/component/deployment-directory),hide-cwd=1,font-size=-2`
+
+(ToolSpecmake)=
+
+### specmake
+
+`specmake` builds selected items of a package which `specbuild` created. It
+rebuilds one item without a build of the whole package, for example a document
+after a change of its sources. The @`doc-package-manual:/cite-long` uses it to
+build the @`/glossary/utr:/term`.
+
+@`.:/subprocess:args=specmake --help,cwd=%(.:/component/deployment-directory),hide-cwd=1,font-size=-2`
+
+(ToolSpecruntests)=
+
+### specruntests
+
+`specruntests` runs test executables through a subprocess test runner item, see
+{ref}`SpecTypeSubprocessTestRunnerItemType`. Such an item gives the command
+which starts a test executable, for example on a simulator. A package build
+uses the same item, so a run by hand uses the command of the package. Outside a
+package, a substitutions file provides the values of the substitution variables
+in the command.
+
+@`.:/subprocess:args=specruntests --help,cwd=%(.:/component/deployment-directory),hide-cwd=1,font-size=-2`

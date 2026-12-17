@@ -75,6 +75,12 @@ links:
   path: /inspections.html
   role: citation-group-member
   uid: /pkg/component
+- citation-group-key: sdh-package-configuration
+  label: PackageConfiguration
+  name: Package configuration
+  path: /package-configuration.html
+  role: citation-group-member
+  uid: /pkg/component
 - hash: null
   name: index-member
   path: null

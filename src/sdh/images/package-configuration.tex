@@ -1,0 +1,46 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+%
+% Copyright (C) 2026 embedded brains GmbH & Co. KG
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{ebblue}{HTML}{1F4E79}
+\definecolor{boxfill}{HTML}{EAF1F8}
+\definecolor{codefill}{HTML}{FFF4E0}
+\definecolor{codeline}{HTML}{9C6500}
+\definecolor{flow}{HTML}{404040}
+\definecolor{earsfill}{HTML}{E8F4E8}
+\definecolor{earsline}{HTML}{2E7D32}
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm, font=\small,
+    box/.style={draw=ebblue, fill=boxfill, rounded corners=3pt,
+      minimum height=13mm, align=center, inner xsep=2mm},
+    cfg/.style={box, minimum width=44mm},
+    tgt/.style={draw=codeline, fill=codefill, rounded corners=3pt,
+      minimum width=24mm, minimum height=9mm, align=center},
+    rep/.style={draw=earsline, fill=earsfill, minimum width=24mm,
+      minimum height=9mm, align=center},
+    edge/.style={-{Stealth[length=2.5mm]}, thick, draw=flow},
+    head/.style={font=\small\bfseries, align=center}]
+  \node[box, minimum height=50mm, minimum width=26mm] (pkg) at (0,0)
+    {package\\[2pt]\scriptsize sources,\\\scriptsize tools,\\\scriptsize
+    specification};
+  \foreach \y/\bsp/\opt/\tgt [count=\i] in {
+      17/{sparc/gr740}/uniprocessor/simulator,
+      0/{sparc/gr740}/SMP/{simulator,\\\scriptsize 4 processors},
+      -17/{sparc/gr712rc}/uniprocessor/board} {
+    \node[cfg] (c\i) at (52,\y)
+      {\texttt{\bsp}\\[1pt]\scriptsize build options: \opt};
+    \node[tgt] (t\i) at (100,\y) {\tgt};
+    \node[rep] (r\i) at (136,\y) {test report};
+    \draw[edge] (pkg.east |- c\i) -- (c\i.west);
+    \draw[edge] (c\i) -- (t\i);
+    \draw[edge] (t\i) -- (r\i);
+  }
+  \node[head] at (52,31) {configuration};
+  \node[head] at (100,31) {test target};
+  \node[head] at (136,31) {evidence};
+\end{tikzpicture}
+\end{document}

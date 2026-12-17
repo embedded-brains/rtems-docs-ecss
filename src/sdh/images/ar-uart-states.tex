@@ -1,0 +1,48 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+%
+% Copyright (C) 2026 embedded brains GmbH & Co. KG
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,positioning,calc,automata}
+\definecolor{ebblue}{HTML}{1F4E79}
+\definecolor{boxfill}{HTML}{EAF1F8}
+\definecolor{flow}{HTML}{404040}
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm, font=\small,
+    st/.style={state, draw=ebblue, fill=boxfill, minimum size=19mm,
+      align=center},
+    edge/.style={-{Stealth[length=2.5mm]}, thick, draw=flow},
+    other/.style={edge, dashed, draw=flow!70},
+    lbl/.style={font=\scriptsize, align=center, fill=white, inner sep=1.5pt}]
+  \node[st] (closed) at (0,0) {\texttt{Closed}};
+  \node[st] (empty) at (50,0) {\texttt{Empty}\\\scriptsize level = 0};
+  \node[st] (partial) at (100,0) {\texttt{Partial}\\\scriptsize 0 \textless{} level\\\scriptsize level \textless{} 4};
+  \node[st] (full) at (150,0) {\texttt{Full}\\\scriptsize level = 4};
+  % The trigger uart_write()
+  \draw[edge] (closed) edge[loop above, min distance=12mm] node[lbl, above]
+    {write / \texttt{NotOpen}} (closed);
+  \draw[edge] (empty) edge[loop above, min distance=12mm] node[lbl, above]
+    {write, n = 0} (empty);
+  \draw[edge] (empty) to[bend left=25] node[lbl]
+    {write, 0 \textless{} n \textless{} free} (partial);
+  \draw[edge] (partial) edge[loop above, min distance=12mm] node[lbl, above]
+    {write, 0 $\leq$ n \textless{} free} (partial);
+  \draw[edge] (partial) to[bend left=25] node[lbl]
+    {write, n $\geq$ free} (full);
+  \begin{pgfinterruptboundingbox}
+    \draw[edge] (empty.north east) .. controls +(30,36) and +(-30,36) ..
+      coordinate[pos=0.5] (peak) (full.north west);
+  \end{pgfinterruptboundingbox}
+  \node[lbl] at (peak) {write, n $\geq$ free};
+  \draw[edge] (full) edge[loop right, min distance=12mm] node[lbl, right]
+    {write} (full);
+  % Other operations, not part of the requirement
+  \draw[other] (closed) -- node[lbl] {open} (empty);
+  \draw[other] (partial) to[bend left=25] node[lbl]
+    {transmit the\\last character} (empty);
+  \draw[other] (full) to[bend left=25] node[lbl]
+    {transmit a\\character} (partial);
+\end{tikzpicture}
+\end{document}
